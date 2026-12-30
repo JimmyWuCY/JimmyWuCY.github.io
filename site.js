@@ -304,7 +304,7 @@ const SOUND = {
   item:  () => [523, 659, 784].forEach((f, i) => beep(f, 0.09, i * 0.08)),
 };
 /* 按鍵聲：塑膠碰到底的短雜音，加一點低音的悶響；放開時再輕輕彈一下。[雜音音高, 低音音高, 音量] */
-const KEY_FEEL = { pad: [3200, 210, 0.5], a: [1900, 150, 0.7], b: [1600, 130, 0.7], start: [1100, 100, 0.45] };
+const KEY_FEEL = { pad: [3200, 210, 0.5], a: [1900, 150, 0.7], b: [1600, 130, 0.7] };
 let grit = null;
 function clickKey(key, at = 0.04) {
   if (!keysOn()) return;

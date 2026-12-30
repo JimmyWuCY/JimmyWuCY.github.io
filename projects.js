@@ -63,8 +63,8 @@ const drawArt = (key) => {
 
 /* ===== 內容 ===== */
 const WORDS = {
-  zh: { work: "工作上的專案", own: "個人作品", more: "看更多", back: "返回", open: "開啟作品", why: "為什麼做", prev: "上一個", next: "下一個", up: "上", down: "下", replay: "重播", skip: "跳過動畫", list: "作品清單" },
-  en: { work: "At work", own: "Personal", more: "More", back: "Back", open: "Open it", why: "Why", prev: "Previous", next: "Next", up: "Up", down: "Down", replay: "Replay", skip: "Skip", list: "Project list" },
+  zh: { work: "工作上的專案", own: "個人作品", more: "看更多", back: "返回", open: "開啟作品", why: "為什麼做", prev: "上一個", next: "下一個", up: "上", down: "下", skip: "跳過動畫", list: "作品清單" },
+  en: { work: "At work", own: "Personal", more: "More", back: "Back", open: "Open it", why: "Why", prev: "Previous", next: "Next", up: "Up", down: "Down", skip: "Skip", list: "Project list" },
 };
 let W, items = [], at = 0, open = false;
 const box = $("handheld"), screen = $("gb-screen"), list = $("gb-list"), view = $("gb-view");
@@ -92,6 +92,7 @@ function show(i, more) {
   const it = items[at = (i + items.length) % items.length];
   open = more;
   screen.classList.toggle("is-open", more);
+  box.classList.toggle("is-reading", more);
   const page = el("div", null, more ? "more" : "cover"), count = el("span", `${at + 1} / ${items.length}`, "count");
   if (more) {
     const dl = el("dl");
@@ -132,10 +133,6 @@ function press(key) {
     toy?.press("b");
     clickKey("b");
     if (open) show(at, false);
-  } else {
-    toy?.press("start");
-    clickKey("start");
-    intro();
   }
 }
 const KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", a: "a", z: "a", Enter: "a", b: "b", x: "b", Escape: "b" };
@@ -147,9 +144,6 @@ addEventListener("keydown", (e) => {
   press(key);
 });
 box.querySelectorAll("[data-key]").forEach((b) => b.addEventListener("click", (e) => { if (e.detail) b.blur(); press(b.dataset.key); }));   /* 用滑鼠或手指點的不留焦點，之後按 Enter 才會是 A */
-/* 喇叭孔：開關音效 */
-const paintSound = () => { const b = $("gb-sound"), text = T.sound[Number(keysOn())]; b.dataset.label = text; b.setAttribute("aria-label", text); b.setAttribute("aria-pressed", String(keysOn())); };
-$("gb-sound").addEventListener("click", (e) => { if (e.detail) e.currentTarget.blur(); setSfx(!keysOn()); paintSound(); clickKey("start", 0); });
 /* 在螢幕上左右滑也能換 */
 let from = null, swiped = false;
 view.addEventListener("pointerdown", (e) => { from = [e.clientX, e.clientY]; });
@@ -181,7 +175,6 @@ function layout() {
       pad: { x: body.x + (col - pw) / 2 - 2, y: mid - pw / 2, w: pw, h: pw },
       a: { x: right - 18 - r, y: mid - r * 0.95, w: r, h: r },
       b: { x: right - 18 - r * 2.2, y: mid - r * 0.35, w: r, h: r },
-      start: { x: right - col / 2 - 22, y: body.y + body.h - 26, w: 44, h: 14 },
       sound: { x: body.x + col / 2 - 42, y: body.y + body.h - 62, w: 80, h: 56 },
     };
   } else {
@@ -197,20 +190,16 @@ function layout() {
       pad: { x: body.x + inset, y: mid - pw / 2, w: pw, h: pw },
       a: { x: body.x + body.w - inset - r, y: mid - r * 0.95, w: r, h: r },
       b: { x: body.x + body.w - inset - r * 2.25, y: mid - r * 0.4, w: r, h: r },
-      start: { x: phone ? body.x + body.w / 2 - 26 : body.x + body.w - inset - r * 2.25 - 92, y: h - 32, w: 52, h: 14 },
       sound: { x: body.x + body.w / 2 - 40 - (phone ? 0 : body.w * 0.04), y: mid - 34, w: 80, h: 56 },
     };
   }
   const inner = L.screen;
   place(screen, inner); place($("gb-pad"), L.pad); place($("gb-a"), L.a); place($("gb-b"), L.b); place($("gb-body"), L.body);
-  place($("gb-start"), { x: L.start.x - 14, y: L.start.y - 15, w: 80, h: 44 });
   const cols = inner.w >= 500 && inner.h < inner.w * 1.1 && !wide;   /* 清單放左邊；不然放上面一排 */
   screen.classList.toggle("is-wide", cols);
   screen.classList.toggle("is-side", wide);
   screen.classList.toggle("is-low", inner.h < 330);
   screen.classList.toggle("is-tall", !cols && inner.h > 430);   /* 直拿有空位，封面多放一段簡介 */
-  box.classList.toggle("is-tiny", w < 350);
-  place($("gb-sound"), L.sound);
   toy?.layout(L);
 }
 
@@ -224,7 +213,6 @@ function finish() {
 }
 function intro() {
   if (!toy || reduceMotion) return;
-  open = false;
   box.classList.add("is-intro");
   toy.play(() => { if (box.classList.contains("is-intro")) finish(); });
   timer = setTimeout(finish, 5000);   /* 分頁在背景時動畫會停住，時間到就直接顯示 */
@@ -238,9 +226,7 @@ function words() {
   for (const k in label) box.querySelector(`[data-key="${k}"]`).setAttribute("aria-label", label[k]);
   $("gb-a").dataset.label = W.more; $("gb-a").setAttribute("aria-label", "A · " + W.more);
   $("gb-b").dataset.label = W.back; $("gb-b").setAttribute("aria-label", "B · " + W.back);
-  $("gb-start").dataset.label = W.replay; $("gb-start").setAttribute("aria-label", W.replay);
   $("gb-skip").textContent = W.skip;
-  paintSound();
   drawList();
   show(at, open);
 }

@@ -41,7 +41,7 @@ function createHandheld(canvas) {
   let L = null;
   function build() {
     device.clear();
-    const { body, screen, pad, a, b, start } = L, cx = body.x + body.w / 2, cy = body.y + body.h / 2, at = (r) => [r.x + r.w / 2 - cx, cy - r.y - r.h / 2];
+    const { body, screen, pad, a, b } = L, cx = body.x + body.w / 2, cy = body.y + body.h / 2, at = (r) => [r.x + r.w / 2 - cx, cy - r.y - r.h / 2];
     const W = body.w, H = body.h, k = W / 460;
     add(device, plate(W - 8, H - 8, Array(4).fill(22 * k), THICK * 0.62, 10), MAT.back, 0, 0, -THICK);
     add(device, plate(W, H, Array(4).fill(26 * k), THICK * 0.5, 9), MAT.shell, 0, 0, -THICK * 0.5);
@@ -64,11 +64,9 @@ function createHandheld(canvas) {
     const tray = add(device, plate(Math.hypot(ax - bx, ay - by) + a.w * 1.34, a.w * 1.34, Array(4).fill(a.w * 0.67), 3, 1), MAT.well, (ax + bx) / 2, (ay + by) / 2, -1.4); tray.rotation.z = tilt;
     const cap = new THREE.LatheGeometry([[0, 12.5], [r * 0.5, 13], [r * 0.8, 14.5], [r * 0.93, 13.5], [r, 10], [r, 0]].reverse().map(([x, y]) => new THREE.Vector2(x, y)), 32).rotateX(Math.PI / 2);
     B.a = add(device, cap, MAT.red, ax, ay, 1); B.b = add(device, cap, MAT.red, bx, by, 1);
-    const [tx, ty] = at({ ...start, h: 14 });
-    B.start = add(device, new THREE.CapsuleGeometry(7, start.w - 14, 4, 12).rotateZ(Math.PI / 2), MAT.grey, tx, ty, 1);
-    /* 喇叭孔：中間的小圓點，也是音效開關 */
+    /* 喇叭孔：中間的小圓點，純裝飾 */
     for (let i = 0; i < 12; i++) { const [gx, gy] = at(L.sound); add(device, new THREE.CylinderGeometry(5, 5, 2, 8).rotateX(Math.PI / 2), MAT.slot, gx + ((i % 4) - 1.5) * 17, gy + 11 - Math.floor(i / 4) * 17, 0); }
-    B.at = { pad: [px, py], a: [ax, ay], b: [bx, by], start: [tx, ty] };
+    B.at = { pad: [px, py], a: [ax, ay], b: [bx, by] };
     L.c = new V3(cx - L.w / 2, L.h / 2 - cy, 0);
   }
 
@@ -193,7 +191,7 @@ function createHandheld(canvas) {
       const go = (p, z0) => reach(h, point(p, z0), mid);
       h.pose = s < 0
         ? { rest: go([B.at.pad[0] - t * 0.55, B.at.pad[1] - t * 0.2], 30), left: go([B.at.pad[0] - t, B.at.pad[1]], 12), right: go([B.at.pad[0] + t, B.at.pad[1]], 12), up: go([B.at.pad[0], B.at.pad[1] + t], 12), down: go([B.at.pad[0], B.at.pad[1] - t], 12) }
-        : { rest: go([B.at.a[0] + L.a.w * 0.12, B.at.a[1] - L.a.w * 0.62], 34), a: go(B.at.a, 13), b: go(B.at.b, 13), start: go(B.at.start, 9) };
+        : { rest: go([B.at.a[0] + L.a.w * 0.12, B.at.a[1] - L.a.w * 0.62], 34), a: go(B.at.a, 13), b: go(B.at.b, 13) };
     }
     api.miss = Object.fromEntries(["L", "R"].flatMap((n) => Object.entries(hands[n].pose).map(([k2, v]) => [n + "." + k2, +v.miss.toFixed(1)])));
   }
@@ -222,11 +220,12 @@ function createHandheld(canvas) {
       };
       const solid = mesh(lit, grain(paint("#ffffff", { vertexColors: true }))); solid.castShadow = solid.receiveShadow = true;
       mesh(shine, new THREE.MeshBasicMaterial({ vertexColors: true }));
+      /* 清晨和黃昏只帶一點暖色：掌機離鏡頭近，照太橘會比螢幕上的字還搶眼 */
       const night = part === "night", low = part === "dusk" || part === "dawn";
-      sky.color.set(night ? "#6a70b8" : low ? "#ffd0b8" : "#dfe6ff"); sky.intensity = night ? 0.95 : 1.25;
-      sun.color.set(night ? "#8a94e0" : low ? "#ff9a5c" : "#fff0d8"); sun.intensity = night ? 0.7 : low ? 1.7 : 1.9;
-      fill.intensity = night ? 0.75 : low ? 0.4 : 0;
-      lamp.userData.on = night ? 1 : part === "dusk" ? 0.6 : 0; glow.userData.on = night ? 1 : 0.25;
+      sky.color.set(night ? "#6a70b8" : low ? "#e6dce6" : "#dfe6ff"); sky.intensity = night ? 0.95 : 1.25;
+      sun.color.set(night ? "#8a94e0" : low ? "#ffd9b4" : "#fff0d8"); sun.intensity = night ? 0.7 : low ? 1.7 : 1.9;
+      fill.intensity = night ? 0.75 : low ? 0.15 : 0;
+      lamp.userData.on = night ? 1 : part === "dusk" ? 0.2 : 0; glow.userData.on = night ? 1 : 0.25;
     }
     U = L.body.w / 4.2;
     room.scale.setScalar(U); room.rotation.x = TILT;
@@ -313,7 +312,7 @@ void main() {
     let busy = false;
     if (playing) { S.t = Math.min(END, (now - playing.from) / 1000); if (S.t >= END) { const { done } = playing; playing = null; done(); } else busy = true; }
     stage();
-    B.pad.rotation.set(0, 0, 0); for (const n of ["pad", "a", "b", "start"]) B[n].position.z = n === "pad" ? 0 : 1;
+    B.pad.rotation.set(0, 0, 0); for (const n of ["pad", "a", "b"]) B[n].position.z = n === "pad" ? 0 : 1;
     for (const n of ["L", "R"]) {
       const h = hands[n], a = act[n], t = a ? (now - a.t) / 1000 : 9;
       if (a && t > 0.46) act[n] = null; else if (a) busy = true;
@@ -347,7 +346,7 @@ void main() {
     finish() { const p = playing; playing = null; S.t = END; draw(); p?.done(); },
     at(t) { playing = null; S.t = t; draw(); },
     press(key, dir) { const n = key === "pad" ? "L" : "R"; act[n] = { key: dir ? NAMES[dir.join()] : key, dir, t: performance.now() }; if (!raf) raf = requestAnimationFrame(tick); },
-    pose(key, t) { const n = "ab".includes(key) || key === "start" ? "R" : "L"; S.t = END; act.L = act.R = null; act[n] = key ? { key, dir: { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1] }[key], t: 0 } : null; draw(t * 1000); act[n] = null; },
+    pose(key, t) { const n = "ab".includes(key) ? "R" : "L"; S.t = END; act.L = act.R = null; act[n] = key ? { key, dir: { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1] }[key], t: 0 } : null; draw(t * 1000); act[n] = null; },
     redo() { placeHands(); draw(); }, onLost: null, camera, scene, renderer,
   };
   canvas.addEventListener("webglcontextlost", () => { cancelAnimationFrame(raf); api.onLost?.(); });

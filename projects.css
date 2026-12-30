@@ -32,14 +32,27 @@ body:has(.handheld) .site-nav { margin-bottom: 0; }
 .cover .hook { margin: 2px 0 0; font-size: 18px; line-height: 1.45; }
 .cover .brief { display: none; }
 .is-tall .cover { justify-content: flex-start; padding-top: 14px; }
-.is-tall .cover .pic { flex: none; }
+.is-tall .cover > :not(.pic) { flex: none; }   /* 高度不夠時縮圖片，不切文字 */
 .is-tall .cover .brief { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--t-note); }
 .more { padding: 16px 14px 24px; font-size: 16px; line-height: 1.7; }
 .more p { margin: 10px 0 14px; }
-.more dl { margin: 0 0 8px; padding-left: 14px; border-left: 3px solid var(--rust); }
-.more dt { font-size: 14px; color: var(--t-meta); }
-.more dd { margin: 0; color: var(--t-note); }
+.more dl { margin: 0 0 8px; }
+.more dt { font-size: 14px; }
+.more dd { margin: 0; }
 .more dd + dt { margin-top: 10px; }
+/* 看更多：內文換成米色紙張，旁邊的顏色都退後，讀字時不搶眼 */
+.is-open .gb-view { color: #3a2a33; background: #efe4cd; scrollbar-color: #a08c70 transparent; }
+.is-open .gb-view h2 { color: #3a2431; }
+.is-open .gb-view a { color: #96350f; }
+.is-open .gb-view a:focus-visible { outline-color: #1f6f60; }
+.more small, .more dt { color: #7a5545; }
+.more dt { font-weight: 600; }
+.more dd { color: inherit; }
+.more dl:not(:empty) { padding: 14px 0 0; border-left: 0; border-top: 2px solid #cdbd9d; }
+.is-open .gb-list button[aria-current="true"] { color: var(--gold); background: none; box-shadow: inset 0 -3px 0 var(--gold); }
+.is-open.is-wide .gb-list button[aria-current="true"] { box-shadow: inset 3px 0 0 var(--gold); }
+.is-open .gb-list button:not([aria-current="true"]) :is(canvas, img) { filter: saturate(0.45) brightness(0.7); }
+.is-reading #gb-canvas { filter: brightness(0.84) saturate(0.72); }
 .is-low .gb-list { padding: 4px 8px; }
 .is-low .cover { padding-block: 8px; }
 .is-low .cover .pic { margin-bottom: 6px; }
@@ -69,20 +82,13 @@ body:has(.handheld) .site-nav { margin-bottom: 0; }
 .gb-pad [data-key="up"] { grid-area: 1 / 2; } .gb-pad [data-key="left"] { grid-area: 2 / 1; }
 .gb-pad [data-key="right"] { grid-area: 2 / 3; } .gb-pad [data-key="down"] { grid-area: 3 / 2; }
 .handheld .gb-key { padding: 0; font-family: var(--font-display); font-size: 16px; color: #fff3df; background: none; border: 0; cursor: pointer; }
-.gb-key::after, .gb-start::after, .gb-sound::after { content: attr(data-label); position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; font: 600 14px/1.2 var(--font-text, "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif); color: #4a2f3a; }
+.gb-key::after { content: attr(data-label); position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; font: 600 14px/1.2 var(--font-text, "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif); color: #4a2f3a; }
 .gb-key::after { top: calc(100% + 13px); }
 #gb-a::after { top: auto; bottom: calc(100% + 8px); }
-.gb-start { padding: 0; background: none; border: 0; cursor: pointer; }
-.gb-start::after { top: -5px; }
-/* 喇叭孔就是音效開關 */
-.gb-sound { padding: 0; background: none; border: 0; cursor: pointer; }
-.gb-sound::after { bottom: calc(100% - 6px); }
-.is-flat .gb-sound { background: radial-gradient(circle, #8f7d5c 3px, transparent 4px) center / 16px 16px; }
-.is-tiny :is(.gb-start, .gb-sound)::after { content: none; }   /* 太窄放不下文字，按鈕還在 */
-.handheld :is(.gb-pad button, .gb-key, .gb-start, .gb-sound):focus-visible { outline: 3px solid #1f6f60; outline-offset: 2px; }
+.handheld :is(.gb-pad button, .gb-key):focus-visible { outline: 3px solid #1f6f60; outline-offset: 2px; }
 .gb-skip { right: 16px; bottom: 16px; min-height: 44px; display: none; }
 .is-intro .gb-skip { display: block; }
-.is-intro :is(.gb-screen, .gb-pad, .gb-key, .gb-start, .gb-sound) { opacity: 0; pointer-events: none; }
+.is-intro :is(.gb-screen, .gb-pad, .gb-key) { opacity: 0; pointer-events: none; }
 
 /* 平面版 */
 .gb-body { display: none; }
@@ -92,4 +98,3 @@ body:has(.handheld) .site-nav { margin-bottom: 0; }
 .is-flat .gb-pad button { margin: 0; background: #2a1e30; }
 .is-flat .gb-pad { background: conic-gradient(#2a1e30 0 0) center / 34% 34% no-repeat; }
 .is-flat .gb-key { background: #c4552a; border-radius: 12px; }
-.is-flat .gb-start { display: none; }
