@@ -1,0 +1,95 @@
+/* 作品頁的掌機。位置由 projects.js 計算，這裡只管外觀；3D 畫不出來時用 .is-flat 的平面版 */
+.hush { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+body:has(.handheld) { padding-bottom: var(--bar) !important; }
+body:has(.handheld) .site-nav { margin-bottom: 0; }
+.handheld { position: relative; overflow: hidden; }
+.handheld > * { position: absolute; }
+.handheld canvas { display: block; image-rendering: pixelated; }
+#gb-canvas { inset: 0; width: 100%; height: 100%; }
+@media (min-width: 701px) and (min-height: 520px) { #gb-canvas { mask-image: linear-gradient(90deg, transparent, #000 60px calc(100% - 60px), transparent); } }
+.handheld button { font: inherit; }
+
+/* 螢幕 */
+.gb-screen { display: flex; flex-direction: column; overflow: hidden; background: var(--panel); color: var(--ink); transition: opacity 0.2s; }
+.gb-list { position: relative; flex: none; display: flex; gap: 6px; padding: 8px; overflow: auto; scrollbar-width: none; background: var(--panel-deep); }
+.gb-list::-webkit-scrollbar { display: none; }
+.gb-list .group { display: none; }
+.gb-list button { flex: 0 0 64px; padding: 4px; line-height: 1.3; text-align: left; color: var(--t-note); background: none; border: 0; cursor: pointer; }
+.gb-list button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gb-list button :is(canvas, img) { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; }
+.gb-list button:hover { color: var(--ink); }
+.gb-list button[aria-current="true"] { color: var(--shadow); background: var(--gold); }
+.gb-list button:focus-visible, .gb-view a:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
+.gb-view { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--ink-dim) transparent; }
+.gb-view h2 { margin: 0; font-weight: 600; font-size: 20px; line-height: 1.35; color: var(--t-title); }
+.gb-view small { font-size: 14px; color: var(--t-meta); }
+.cover { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 12px 14px; }
+.cover .pic { flex: 0 1 auto; min-height: 0; aspect-ratio: 8 / 5; margin-bottom: 14px; background: var(--shadow); }
+.cover h2 { font-size: 24px; }
+.cover .pic > * { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cover .head { display: flex; justify-content: space-between; gap: 12px; }
+.cover .count { flex: none; font-size: 14px; color: var(--t-note); }
+.cover .hook { margin: 2px 0 0; font-size: 18px; line-height: 1.45; }
+.cover .brief { display: none; }
+.is-tall .cover { justify-content: flex-start; padding-top: 14px; }
+.is-tall .cover .pic { flex: none; }
+.is-tall .cover .brief { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--t-note); }
+.more { padding: 16px 14px 24px; font-size: 16px; line-height: 1.7; }
+.more p { margin: 10px 0 14px; }
+.more dl { margin: 0 0 8px; padding-left: 14px; border-left: 3px solid var(--rust); }
+.more dt { font-size: 14px; color: var(--t-meta); }
+.more dd { margin: 0; color: var(--t-note); }
+.more dd + dt { margin-top: 10px; }
+.is-low .gb-list { padding: 4px 8px; }
+.is-low .cover { padding-block: 8px; }
+.is-low .cover .pic { margin-bottom: 6px; }
+.is-low .cover h2 { font-size: 20px; }
+.is-low .cover .hook { font-size: 16px; }
+/* 手機橫拿：圖在左，文字在右 */
+.is-side .cover { display: grid; grid-template: auto auto 1fr / 1.15fr 1fr; column-gap: 16px; align-content: center; padding: 10px 14px; }
+.is-side .cover .pic { grid-row: 1 / 4; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; }
+.is-side .cover h2 { font-size: 20px; }
+@media (max-height: 380px) { .is-side .cover h2 { font-size: 18px; } .is-side .cover { padding-block: 6px; } .is-side .cover :is(h2, .hook) { line-height: 1.3; } }
+.is-side .gb-list button { flex-basis: 48px; }
+.is-wide { flex-direction: row; }
+.is-wide .gb-list { flex: 0 0 min(264px, 41%); flex-direction: column; gap: 0; padding: 10px; }
+.is-wide .gb-list .group { display: block; padding: 6px 8px; font-size: 14px; color: var(--t-meta); }
+.is-wide .gb-list button { flex: none; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 36px; padding: 3px 8px; font-size: 16px; }
+.is-wide .gb-list button span { position: static; width: auto; height: auto; clip-path: none; }
+.is-wide .gb-list button[aria-current="true"] { font-weight: 600; }
+.is-wide .cover { padding: 20px 24px; }
+.is-wide .cover h2 { font-size: 24px; }
+.is-wide .cover .hook { font-size: 20px; }
+.is-wide .more { padding: 28px 32px; font-size: 18px; }
+.is-wide .more h2 { font-size: 24px; }
+
+/* 按鍵：3D 版只留透明的點擊範圍和文字 */
+.gb-pad { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+.gb-pad button { padding: 0; margin: -4px; background: none; border: 0; cursor: pointer; }
+.gb-pad [data-key="up"] { grid-area: 1 / 2; } .gb-pad [data-key="left"] { grid-area: 2 / 1; }
+.gb-pad [data-key="right"] { grid-area: 2 / 3; } .gb-pad [data-key="down"] { grid-area: 3 / 2; }
+.handheld .gb-key { padding: 0; font-family: var(--font-display); font-size: 16px; color: #fff3df; background: none; border: 0; cursor: pointer; }
+.gb-key::after, .gb-start::after, .gb-sound::after { content: attr(data-label); position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; font: 600 14px/1.2 var(--font-text, "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif); color: #4a2f3a; }
+.gb-key::after { top: calc(100% + 13px); }
+#gb-a::after { top: auto; bottom: calc(100% + 8px); }
+.gb-start { padding: 0; background: none; border: 0; cursor: pointer; }
+.gb-start::after { top: -5px; }
+/* 喇叭孔就是音效開關 */
+.gb-sound { padding: 0; background: none; border: 0; cursor: pointer; }
+.gb-sound::after { bottom: calc(100% - 6px); }
+.is-flat .gb-sound { background: radial-gradient(circle, #8f7d5c 3px, transparent 4px) center / 16px 16px; }
+.is-tiny :is(.gb-start, .gb-sound)::after { content: none; }   /* 太窄放不下文字，按鈕還在 */
+.handheld :is(.gb-pad button, .gb-key, .gb-start, .gb-sound):focus-visible { outline: 3px solid #1f6f60; outline-offset: 2px; }
+.gb-skip { right: 16px; bottom: 16px; min-height: 44px; display: none; }
+.is-intro .gb-skip { display: block; }
+.is-intro :is(.gb-screen, .gb-pad, .gb-key, .gb-start, .gb-sound) { opacity: 0; pointer-events: none; }
+
+/* 平面版 */
+.gb-body { display: none; }
+.is-flat #gb-canvas { display: none; }
+.is-flat .gb-body { display: block; background: #e9dcc0; border: 6px solid #cdbb98; border-radius: 12px; }
+.is-flat .gb-screen { outline: 10px solid #4a3956; }
+.is-flat .gb-pad button { margin: 0; background: #2a1e30; }
+.is-flat .gb-pad { background: conic-gradient(#2a1e30 0 0) center / 34% 34% no-repeat; }
+.is-flat .gb-key { background: #c4552a; border-radius: 12px; }
+.is-flat .gb-start { display: none; }

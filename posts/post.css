@@ -43,7 +43,7 @@ a:hover { color: var(--ink); }
 
 .back { align-self: flex-start; padding-block: 4px; font-size: 16px; }
 
-.draft { margin: 0; padding: 8px 12px; border: 2px dashed var(--rust); color: var(--ink); font-size: 15px; }
+.draft { margin: 0; padding: 8px 12px; border: 2px dashed var(--rust); color: var(--ink); font-size: 16px; }
 
 article {
   background: var(--panel);
@@ -54,21 +54,21 @@ article {
 }
 article > * { max-width: 65ch; }
 article :is(pre, figure, .table) { max-width: none; }
-.meta { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--t-meta); }
-h1 { margin: 0 0 20px; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.6; color: var(--gold); text-wrap: balance; }
+.meta { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--t-meta); }
+h1 { margin: 0 0 20px; font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.6; color: var(--gold); text-wrap: balance; }
 [lang="zh-Hant"] h1 { font-family: "Cubic 11", sans-serif; font-size: 33px; line-height: 1.35; }
-h2 { margin: 40px 0 12px; font-weight: 600; font-size: 23px; line-height: 1.35; color: var(--gold); text-wrap: balance; }
+h2 { margin: 40px 0 12px; font-weight: 600; font-size: 24px; line-height: 1.35; color: var(--gold); text-wrap: balance; }
 p { margin: 0 0 16px; }
-.lead { font-size: 1.1em; }
+.lead { font-size: 20px; }
 ul { margin: 0 0 16px; padding-left: 1.2em; }
 li { margin-bottom: 8px; }
 li::marker { color: var(--rust); }
 code { font-family: var(--font-code); font-size: 0.88em; color: var(--t-meta); overflow-wrap: anywhere; }
 pre { margin: 0 0 20px; padding: 14px 16px; background: var(--shadow); border: 2px solid var(--ink-dim); overflow-x: auto; line-height: 1.55; }
-pre code { color: var(--ink); font-size: 14.5px; overflow-wrap: normal; }
+pre code { color: var(--ink); font-size: 14px; overflow-wrap: normal; }
 
 .table { overflow-x: auto; margin: 0 0 20px; }
-table { border-collapse: collapse; width: 100%; font-size: 0.94em; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
 th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 2px solid var(--panel-deep); }
 th { color: var(--t-meta); font-weight: 600; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -82,18 +82,19 @@ th { color: var(--t-meta); font-weight: 600; }
 .dots i { aspect-ratio: 1; border: 2px solid var(--ink-dim); }
 .dots i.on { background: var(--rust); border-color: var(--rust); }
 .dots.ok i.on { background: var(--teal); border-color: var(--teal); }
-.bursts figcaption { grid-column: 1 / -1; font-size: 0.85em; color: var(--t-note); }
+.bursts figcaption { grid-column: 1 / -1; font-size: 14px; color: var(--t-note); }
 
 /* 公會快報 */
 .ref { font-size: 0.8em; text-decoration: none; }
-.sources { margin: 0 0 24px; padding-left: 1.6em; font-size: 0.92em; overflow-wrap: anywhere; }
-.made { margin: 0; padding-top: 16px; border-top: 2px solid var(--panel-deep); font-size: 0.85em; color: var(--t-note); }
+.sources { margin: 0 0 24px; padding-left: 1.6em; font-size: 16px; overflow-wrap: anywhere; }
+.made { margin: 0; padding-top: 16px; border-top: 2px solid var(--panel-deep); font-size: 14px; color: var(--t-note); }
 .news-list { list-style: none; padding: 0; }
 .news-list li { margin-bottom: 20px; }
 small { color: var(--t-note); }
 
 @media (max-width: 600px) {
-  body { font-size: 17px; }
+  body { font-size: 16px; }
+  .lead { font-size: 18px; }
   article { padding: 20px 16px; }
   h1 { font-size: 18px; }
   [lang="zh-Hant"] h1 { font-size: 27.5px; }

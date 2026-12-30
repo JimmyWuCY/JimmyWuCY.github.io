@@ -521,7 +521,7 @@ function visit(spot, toy = -1) {
 
 /* 房間視窗：面板平常藏在頁面裡，打開時搬進視窗，關掉搬回原位。
    房間本身就是選單，所以視窗裡不放分頁，也不再疊第二個視窗：只有標題、內容、一個連到完整頁面的連結 */
-const PAGES = { works: "projects.html", loot: "work.html", gear: "work.html", about: "about.html", books: "articles.html" };
+const PAGES = { works: "projects.html", loot: "work.html", gear: "work.html", about: "about.html", books: "notes.html" };
 const homes = new Map();
 const panelsOf = (spot) => [...homes.keys()].filter((p) => p.dataset.room === spot.show);
 const sendHome = () => { for (const p of $("win-body").querySelectorAll("[data-room]")) homes.get(p).after(p); };

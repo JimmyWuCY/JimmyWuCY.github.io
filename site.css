@@ -87,15 +87,15 @@ html[lang="en"] body { font-size: 17px; line-height: 1.6; }
 .spot-btn.tag3d.hot span { border-color: var(--gold); color: var(--gold); }
 .spot-btn.tag3d.quiet { pointer-events: none; }
 .spot-btn.tag3d.quiet.hot span { opacity: 1 !important; }
-.turn { position: absolute; bottom: 12px; width: 44px; height: 44px; padding: 0; font: inherit; font-size: 16.5px; color: var(--ink); background: var(--shadow); border: 2px solid var(--ink-dim); cursor: pointer; }
+.turn { position: absolute; bottom: 12px; width: 44px; height: 44px; padding: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--shadow); border: 2px solid var(--ink-dim); cursor: pointer; }
 .turn.left { left: 12px; }
 .turn.right { right: 12px; }
 .turn:hover, .turn:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
 .turn-hint { position: absolute; bottom: 22px; left: 68px; white-space: nowrap; pointer-events: none; }
 @media (max-width: 600px), (max-height: 520px) {
   .spot-btn.tag3d { padding: 5px; }
-  .spot-btn.tag3d span { font-size: 13px; padding: 2px 4px; }
-  html[lang="en"] .spot-btn.tag3d span { font-size: 12px; padding: 2px 4px; }
+  .spot-btn.tag3d span { font-size: 16.5px; padding: 2px 4px; }
+  html[lang="en"] .spot-btn.tag3d span { font-size: 14px; padding: 2px 4px; }
 }
 .rooms { position: relative; display: grid; grid-template-columns: 1fr 1fr; container-type: inline-size; box-shadow: 0 0 0 var(--px) var(--ink), 0 0 0 calc(var(--px) * 2) var(--shadow); }
 .room { position: relative; line-height: 0; }
@@ -186,7 +186,6 @@ html[lang="en"] .sec { font-family: var(--font-display); }
 .meta, .log .when, .equip .slot, .inv small, .portals small, .library small, .menu a small { font-family: inherit; font-size: var(--fs-note); line-height: 1.4; letter-spacing: 0.02em; color: var(--t-meta); }
 /* 補充說明 */
 .equip .note, .portals .why, .menu a .about, .studio-clock, .turn-hint { font-size: var(--fs-note); line-height: 1.5; color: var(--t-note); }
-html[lang="en"] :is(.sub, .card h2, .log h3, dialog.item h2, .portals .name, .library .name, .equip .gear, .inv button > span, .menu a .to) { font-weight: 500; }
 
 /* 狀態面板 */
 .status { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
@@ -203,6 +202,7 @@ h1 {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(20px, 5.5vw, 32px);
+  font-weight: normal;   /* 點陣字沒有粗體，加粗會糊 */
   line-height: 1.3;
   color: var(--gold);
   text-shadow: 3px 3px 0 var(--shadow);
@@ -603,8 +603,8 @@ dialog.item .close:hover, dialog.item .close:focus-visible { border-color: var(-
   .level-pin { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr; gap: 10px 14px; padding-block: 10px; }
   .hud { grid-column: 1 / -1; }
   .game { --hero: 72px; --bw: 104px; min-height: 0; }
-  .card { --fs-item: 20px; --fs-note: 14px; min-height: 0; font-size: 16.5px; overflow: hidden auto; gap: 3px; padding-block: 10px; }
-  html[lang="en"] .card { --fs-item: 17px; font-size: 14px; line-height: 1.45; }
+  .card { --fs-item: 20px; --fs-note: 14px; min-height: 0; font-size: 16px; overflow: hidden auto; gap: 3px; padding-block: 10px; }
+  html[lang="en"] .card { --fs-item: 18px; font-size: 14px; line-height: 1.45; }
   .game { --pp: 4px; }
   .toast { font-size: 14px; }
 }
@@ -618,11 +618,12 @@ dialog.item .close:hover, dialog.item .close:focus-visible { border-color: var(-
 :root, html[lang="en"] {
   --font-body: "IBM Plex Sans", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
   --font-pixel: "Cubic 11", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  /* 一般字體只用五級：14 註解、16 次要內文、18 內文、20 小標、24 重點（手機內文 16）。俐方體用 11 的倍數或 1.5 倍 */
   --fs-item: 20px;
-  --fs-note: 15px;
+  --fs-note: 14px;
 }
 html[lang="en"] { --font-pixel: "Press Start 2P", "Cubic 11", monospace; }
-body, html[lang="en"] body { font-size: 17px; line-height: 1.7; padding-bottom: 64px; }
+body, html[lang="en"] body { font-size: 18px; line-height: 1.7; padding-bottom: 64px; }
 .wide { width: 100%; max-width: 960px; margin-inline: auto; }
 
 /* ===== 首頁 ===== */
@@ -645,7 +646,7 @@ html[lang="en"] #studio-title { font-size: 14px; }
 .studio-line { font-size: 22px; line-height: 1.5; }
 .tool-btn, .turn-hint { font-size: 16.5px; }
 html[lang="en"] :is(.studio-line, .tool-btn, .turn-hint, .spot-btn span) { font-family: var(--font-body); }
-html[lang="en"] .studio-line { font-size: 17px; }
+html[lang="en"] .studio-line { font-size: 18px; }
 html[lang="en"] :is(.tool-btn, .turn-hint) { font-size: 14px; }
 :is(.sub, .log h3, dialog.item h2, .portals .name, .library .name, .equip li .gear, .equip li.main .gear, .inv button > span, .menu a .to) { font-weight: 600; }
 
@@ -659,10 +660,11 @@ html[lang="en"] :is(.tool-btn, .turn-hint) { font-size: 14px; }
 /* ===== 分頁共用：標題、開頭一句、區塊 ===== */
 .page h1 { font-family: var(--font-pixel); font-weight: normal; font-size: 33px; line-height: 1.35; margin-bottom: 8px; }
 html[lang="en"] .page h1 { font-size: 22px; line-height: 1.6; }
-.page h2 { margin: 0; font-weight: 600; font-size: 22px; line-height: 1.4; color: var(--t-title); }
+.page h2 { margin: 0; font-weight: 600; font-size: 24px; line-height: 1.4; color: var(--t-title); }
+.page h2.sec { font-weight: normal; font-size: 27.5px; }
 .block > h2, .play-head h2 { font-family: var(--font-pixel); font-weight: normal; font-size: 27.5px; margin-bottom: 16px; }
-html[lang="en"] :is(.block > h2, .play-head h2) { font-size: 16px; line-height: 1.6; }
-.page > .lead { margin: 0 0 32px; font-size: 19px; color: var(--t-note); }
+html[lang="en"] :is(.page h2.sec, .block > h2, .play-head h2) { font-size: 16px; line-height: 1.6; }
+.page > .lead { margin: 0 0 32px; font-size: 20px; color: var(--t-note); }
 .block { margin-top: 48px; padding-top: 40px; border-top: 2px solid var(--panel); }
 .go { display: inline-block; padding-block: 6px; font-weight: 600; color: var(--gold); text-underline-offset: 4px; }
 .go:hover { color: var(--ink); }
@@ -680,35 +682,12 @@ html[lang="en"] :is(.block > h2, .play-head h2) { font-size: 16px; line-height: 
 .jobs b { font-weight: 600; color: var(--gold); }
 .led { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; }
 .led li { display: grid; gap: 4px; align-content: start; }
-.led b { font-weight: 600; font-size: 19px; line-height: 1.4; color: var(--gold); }
+.led b { font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--gold); }
 .led span { color: var(--t-note); }
 .block > p { margin: 0 0 20px; }
 .play-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 40px; border-top: 2px solid var(--panel); }
 .play-head h2 { margin-bottom: 4px; }
 .play-head p { margin: 0; color: var(--t-note); }
-
-/* 作品 */
-.page h2.part { font-family: var(--font-pixel); font-weight: normal; font-size: 27.5px; }
-html[lang="en"] .page h2.part { font-size: 16px; line-height: 1.6; }
-.cases { list-style: none; margin: 14px 0 56px; padding: 0; }
-.cases li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 40px; margin: 0; padding-block: 28px; border-top: 2px solid var(--panel); }
-.cases h3, .projects h3 { margin: 0; font-family: inherit; font-weight: 600; font-size: 22px; line-height: 1.4; color: var(--t-title); }
-.cases small { font-size: var(--fs-note); color: var(--t-meta); }
-.cases p { margin: 10px 0 0; }
-.cases dl { margin: 0; padding-left: 14px; border-left: 3px solid var(--rust); align-self: start; }
-.cases dt { font-size: var(--fs-note); color: var(--t-meta); }
-.cases dd { margin: 2px 0 0; color: var(--t-note); }
-.cases dd + dt { margin-top: 12px; }
-.part + .projects { margin-top: 24px; }
-.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 48px; }
-.projects li { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: center; }
-.projects li:nth-child(even) .shot { order: 2; }
-.projects img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border: 2px solid var(--ink-dim); }
-.projects .shot:hover img { border-color: var(--gold); }
-.projects p { margin: 10px 0 0; }
-.projects small { font-size: var(--fs-note); color: var(--t-meta); }
-.projects .why { padding-left: 14px; border-left: 3px solid var(--rust); color: var(--t-note); }
-.projects .go { margin-top: 14px; }
 
 /* 聯絡 */
 .desk-panel { margin-top: 40px; }
@@ -731,7 +710,7 @@ html[lang="en"] .page h2.part { font-size: 16px; line-height: 1.6; }
 .about-page h1 { margin-bottom: 14px; }
 .about-page h2 { margin: 0 0 14px; font-family: var(--font-pixel); font-weight: normal; font-size: 27.5px; }
 .about-page [lang="en"] h2 { font-size: 16px; line-height: 1.6; }
-.about-page .lead { font-size: 22px; line-height: 1.6; text-wrap: pretty; }
+.about-page .lead { font-size: 24px; line-height: 1.6; text-wrap: pretty; }
 .about-page p { max-width: 62ch; }
 .about-page [lang="zh-Hant"] p { max-width: 36em; }
 .about-sec { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 40px; align-items: center; padding-block: 44px; border-top: 2px solid var(--panel); }
@@ -744,7 +723,7 @@ html[lang="en"] .page h2.part { font-size: 16px; line-height: 1.6; }
 .art-toy { width: 168px; height: 252px; }
 .art-disc { width: 184px; height: 184px; }
 
-.about-page h3 { margin: 0 0 14px; font-family: inherit; font-size: 18px; font-weight: 600; color: var(--ink); }
+.about-page h3 { margin: 0 0 14px; font-family: inherit; font-size: 20px; font-weight: 600; color: var(--ink); }
 .made-list + h3 { margin-top: 40px; }
 .made-list, .off-list, .case-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
 .made-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -765,7 +744,7 @@ html[lang="en"] .page h2.part { font-size: 16px; line-height: 1.6; }
 
 /* ===== 手機 ===== */
 @media (max-width: 700px) {
-  :root, html[lang="en"] { --fs-note: 14px; --fs-item: 19px; }
+  :root, html[lang="en"] { --fs-note: 14px; --fs-item: 20px; }
   body, html[lang="en"] body { font-size: 16px; }
   /* 頭像旁邊放名字和職稱，一句話自己一整行 */
   .status { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; }
@@ -773,7 +752,7 @@ html[lang="en"] .page h2.part { font-size: 16px; line-height: 1.6; }
   .portrait { grid-row: 1 / 3; }
   .portrait canvas { width: 72px; height: 72px; }
   h1#name { align-self: end; }
-  .role { align-self: start; font-size: 15px; line-height: 1.5; }
+  .role { align-self: start; font-size: 16px; line-height: 1.5; }
   .tagline, .poke { grid-column: 1 / -1; }
   .tagline { margin-top: 10px !important; }
   .studio-top { flex-wrap: wrap; }
@@ -786,24 +765,18 @@ html[lang="en"] .page h2.part { font-size: 16px; line-height: 1.6; }
   html[lang="en"] .studio-line { font-size: 16px; }
   .page h1 { font-size: 27.5px; }
   html[lang="en"] .page h1 { font-size: 18px; }
-  .page > .lead { font-size: 17px; margin-bottom: 24px; }
-  .block > h2, .play-head h2 { font-size: 22px; }
-  html[lang="en"] :is(.block > h2, .play-head h2) { font-size: 14px; }
+  .page > .lead { font-size: 18px; margin-bottom: 24px; }
+  .page h2.sec, .block > h2, .play-head h2 { font-size: 22px; }
+  html[lang="en"] :is(.page h2.sec, .block > h2, .play-head h2) { font-size: 14px; }
   .block, .play-head { margin-top: 36px; padding-top: 32px; }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
   .led { grid-template-columns: minmax(0, 1fr); }
-  .cases li { grid-template-columns: minmax(0, 1fr); padding-block: 22px; }
-  .cases { margin-bottom: 40px; }
-  .page h2.part { font-size: 22px; }
-  .projects { gap: 40px; }
-  .projects li { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .projects li:nth-child(even) .shot { order: 0; }
   .desk { grid-template-columns: auto minmax(0, 1fr); }
   .desk canvas { width: 56px; height: 56px; }
   .desk-go { grid-column: 1 / -1; }
   .about-page h2 { font-size: 22px; }
   .about-page [lang="en"] h2 { font-size: 14px; }
-  .about-page .lead { font-size: 19px; }
+  .about-page .lead { font-size: 20px; }
   .about-sec { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 32px; }
   .about-sec > canvas { grid-row: 1; justify-self: start; }
   .art-me { width: 96px; height: 96px; }

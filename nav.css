@@ -54,7 +54,7 @@ html[lang="en"] [lang="zh-Hant"], html[lang="zh-Hant"] [lang="en"] { display: no
 @media (min-width: 701px) and (max-width: 900px) {
   .site-nav { gap: 12px; }
   .site-nav .pages { gap: 0; }
-  .site-nav .pages [lang="en"] { width: calc(var(--n) * 8px + 4px); font: 400 15px/1.2 "IBM Plex Sans", sans-serif; }
+  .site-nav .pages [lang="en"] { width: calc(var(--n) * 8px + 4px); font: 400 14px/1.2 "IBM Plex Sans", sans-serif; }
 }
 /* 手機：選單移到底部，拇指按得到 */
 @media (max-width: 700px) {

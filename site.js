@@ -276,8 +276,13 @@ const drawHero = (canvas, frame, look = LOOK) => drawRows(canvas, [...look.body,
 const drawNpc = (canvas) => drawRows(canvas, patch(NPC, costume?.npcRows), { ...NPC_COLORS, ...costume?.npcColors });
 for (const c of document.querySelectorAll("[data-npc]")) drawNpc(c);
 
-/* 8-bit 音效：預設關閉，按「音效」才會發聲（只有首頁和經歷頁有這顆按鈕） */
-let sfx = false, actx = null;
+/* 8-bit 音效：預設關閉，按「音效」才會發聲。開關在首頁、經歷頁，和作品頁掌機的喇叭孔，選擇會記住。
+   只有掌機的按鍵聲例外：沒選過時就會響，因為是訪客自己按出來的；選了關閉就全部安靜 */
+let sfxPick = null, actx = null;
+try { sfxPick = localStorage.getItem("sfx"); } catch {}
+let sfx = sfxPick === "on";
+const keysOn = () => sfxPick !== "off";
+const setSfx = (on) => { sfx = on; sfxPick = on ? "on" : "off"; try { localStorage.setItem("sfx", sfxPick); } catch {} };
 function beep(freq, dur = 0.08, delay = 0, vol = 0.05) {
   if (!sfx) return;
   try {
@@ -300,9 +305,33 @@ const SOUND = {
   coin:  () => { beep(988, 0.06); beep(1319, 0.14, 0.06); },
   clear: () => [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.14, i * 0.12)),
 };
+/* 按鍵聲：塑膠碰到底的短雜音，加一點低音的悶響；放開時再輕輕彈一下。[雜音音高, 低音音高, 音量] */
+const KEY_FEEL = { pad: [3200, 210, 0.5], a: [1900, 150, 0.7], b: [1600, 130, 0.7], start: [1100, 100, 0.45] };
+let grit = null;
+function clickKey(key, at = 0.04) {
+  if (!keysOn()) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    actx.resume();
+    if (!grit) { grit = actx.createBuffer(1, actx.sampleRate * 0.05, actx.sampleRate); const d = grit.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const [bright, low, vol] = KEY_FEEL[key] || KEY_FEEL.pad;
+    const snap = (t, v, f) => {
+      const s = actx.createBufferSource(), band = actx.createBiquadFilter(), g = actx.createGain();
+      s.buffer = grit; band.type = "bandpass"; band.frequency.value = f; band.Q.value = 1.1;
+      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+      s.connect(band).connect(g).connect(actx.destination); s.start(t); s.stop(t + 0.03);
+    };
+    const t = actx.currentTime + at, o = actx.createOscillator(), g = actx.createGain();
+    snap(t, vol, bright);
+    o.type = "sine"; o.frequency.setValueAtTime(low, t); o.frequency.exponentialRampToValueAtTime(low * 0.5, t + 0.05);
+    g.gain.setValueAtTime(vol * 0.35, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.07);
+    snap(t + 0.13, vol * 0.4, bright * 1.35);
+  } catch {}
+}
 const showSound = () => { if ($("sfx")) { $("sfx").textContent = T.sound[Number(sfx)]; $("sfx").setAttribute("aria-pressed", String(sfx)); } };
 $("sfx")?.addEventListener("click", () => {
-  sfx = !sfx;
+  setSfx(!sfx);
   showSound();
   SOUND.pick();
 });
@@ -445,24 +474,6 @@ function render(lang) {
     return li;
   }));
   fill("led", () => T.side.map((x) => listItem(el("b", x.name), el("span", x.lines.at(-1)))));   // 第一句三項都一樣，寫在 work.html
-  /* 作品頁 */
-  fill("cases", () => CASES.map((c) => {
-    const x = c[lang], main = el("div"), facts = el("dl");
-    main.append(el("h3", x.name), el("small", x.tag), el("p", x.text));
-    for (const [name, text] of x.facts) facts.append(el("dt", name), el("dd", text));
-    return listItem(main, facts);
-  }));
-  fill("projects", () => PROJECTS.map((p) => {
-    const shot = extLink(p.url, "shot"), text = el("div"), go = extLink(p.url, "go");
-    shot.append(picture(p));
-    shot.tabIndex = -1;
-    shot.setAttribute("aria-hidden", "true");
-    go.textContent = T.visit;
-    text.append(el("small", p.tag), el("h3", p[lang].name), el("p", p[lang].text));
-    if (p[lang].why) text.append(el("p", p[lang].why, "why"));
-    text.append(go);
-    return listItem(shot, text);
-  }));
   /* 首頁和文章頁 */
   fill("library", () => POSTS.map((p) => bookCard(p.url, p.date + (p.draft ? " · DRAFT" : ""), p[lang])));
   renderNews();
