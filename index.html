@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-en="Jimmy Wu" data-zh="Jimmy Wu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 內容安全政策：只准載入清單內的來源；要改用外部來源，或換問答後端網址時，這裡要一起改 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Jimmy Wu</title>
+<meta name="description" content="Jimmy Wu, senior front-end engineer. I keep the complexity. Users get the simple part.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#241a29">
+<link rel="canonical" href="https://jimmywucy.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jimmywucy.github.io/">
+<meta property="og:title" content="Jimmy Wu">
+<meta property="og:description" content="Jimmy Wu, senior front-end engineer. I keep the complexity. Users get the simple part.">
+<meta property="og:image" content="https://jimmywucy.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Cubic_11-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="nav.css">
+<script src="nav.js"></script>
+<script defer src="vendor/gsap/gsap.min.js"></script>
+<script defer src="music.js"></script>
+<script defer src="data.js"></script>
+<script defer src="site.js"></script>
+<script defer src="studio.js"></script>
+<script defer src="room3d.js"></script>
+<script defer src="home.js"></script>
+<script defer src="eggs.js"></script>
+<script defer src="guard.js"></script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html">Jimmy Wu</a>
+  <nav class="pages" aria-label="Pages">
+    <a href="about.html"><span lang="en">About</span><span lang="zh-Hant">關於我</span></a>
+    <a href="work.html"><span lang="en">Work</span><span lang="zh-Hant">經歷</span></a>
+    <a href="projects.html"><span lang="en">Projects</span><span lang="zh-Hant">作品</span></a>
+    <a href="articles.html"><span lang="en">Notes</span><span lang="zh-Hant">筆記</span></a>
+    <a href="contact.html"><span lang="en">Contact</span><span lang="zh-Hant">聯絡</span></a>
+  </nav>
+  <button type="button" class="music" id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 10 9" width="20" height="18" aria-hidden="true"><path d="M3 0h7v8H7V6h2V2H4v7H1V7h2z"/></svg><i></i><i></i><i></i></button>
+  <span class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </span>
+</header>
+
+<main>
+<section class="wide status">
+  <div class="portrait" id="portrait"><canvas id="sprite" width="24" height="24" aria-hidden="true"></canvas></div>
+  <div class="who">
+    <h1 id="name">Jimmy Wu</h1>
+    <p class="role"><span lang="en">Senior Front-end Engineer at Pou Chen Group</span><span lang="zh-Hant">寶成國際集團 · 資深前端工程師</span></p>
+    <p class="tagline"><span lang="en"><span>I keep the complexity.</span> <b>Users get the simple part.</b></span><span lang="zh-Hant"><span>複雜的留給我，</span><b>簡單的留給使用者。</b></span></p>
+    <p class="poke" id="poke" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="studio" id="studio" aria-labelledby="studio-title" hidden>
+  <div class="studio-top">
+    <div class="studio-name">
+      <h2 class="sec" id="studio-title"></h2>
+      <span class="studio-clock" id="studio-clock"></span>
+    </div>
+    <span class="studio-tools">
+      <button type="button" class="tool-btn" id="sfx" aria-pressed="false"></button>
+    </span>
+  </div>
+  <div class="room3d" id="room3d" hidden>
+    <canvas id="room3d-canvas" aria-hidden="true"></canvas>
+    <div class="tags3d" id="tags3d"></div>
+    <button type="button" class="turn left" id="turn-left"></button>
+    <button type="button" class="turn right" id="turn-right"></button>
+    <span class="turn-hint" id="turn-hint" aria-hidden="true"></span>
+  </div>
+  <div class="rooms" id="rooms">
+    <div class="room"><canvas id="room-0" width="160" height="112" aria-hidden="true"></canvas></div>
+    <div class="room"><canvas id="room-1" width="160" height="112" aria-hidden="true"></canvas></div>
+    <canvas class="studio-hero" id="studio-hero" width="24" height="24" aria-hidden="true"></canvas>
+  </div>
+  <p class="studio-line" id="studio-line" aria-live="polite"></p>
+</section>
+
+<section class="wide desk">
+  <canvas data-npc width="24" height="24" aria-hidden="true"></canvas>
+  <div>
+    <h2 class="sub"><span lang="en">Got a job or a project in mind?</span><span lang="zh-Hant">手上有職缺或專案嗎？</span></h2>
+    <p><span lang="en">Hand the brief to the guild clerk and get a card showing how well I fit.</span><span lang="zh-Hant">把需求交給公會櫃檯，換一張適配程度卡。</span></p>
+  </div>
+  <div class="desk-go">
+    <a class="tool-btn" href="work.html"><span lang="en">See my work →</span><span lang="zh-Hant">看我的經歷 →</span></a>
+    <a class="tool-btn" href="contact.html#match"><span lang="en">Check the fit →</span><span lang="zh-Hant">比對看看 →</span></a>
+  </div>
+</section>
+
+<!-- 房間視窗的內容：點房間裡的東西時才搬進視窗；房間畫不出來時直接顯示在這裡 -->
+<div class="screen after">
+  <section class="panel stack bio" data-room="about">
+    <h2 class="sec"><span data-sec="about"></span><small>Profile</small></h2>
+    <div class="stack" id="bio"></div>
+  </section>
+  <section class="panel stack" data-room="gear">
+    <h2 class="sec"><span data-sec="gear"></span><small>Equipped</small></h2>
+    <ul class="equip" id="equip"></ul>
+  </section>
+  <section class="panel stack" data-room="about">
+    <h2 class="sec"><span data-sec="log"></span><small>Quest log</small></h2>
+    <ol class="log" id="log"></ol>
+  </section>
+  <section class="panel stack" data-room="loot">
+    <h2 class="sec"><span data-sec="loot"></span><small>Inventory</small></h2>
+    <ul class="inv" id="inv"></ul>
+  </section>
+  <section class="panel stack" data-room="works">
+    <h2 class="sec"><span data-sec="works"></span><small>Portals</small></h2>
+    <ul class="portals" id="portals"></ul>
+  </section>
+  <section class="panel stack" data-room="books">
+    <h2 class="sec"><span data-sec="books"></span><small>Library</small></h2>
+    <ul class="library" id="library"></ul>
+  </section>
+  <section class="panel stack" id="news-panel" data-room="books" hidden>
+    <h2 class="sec"><span data-sec="news"></span><small>Guild news</small></h2>
+    <ul class="library" id="news"></ul>
+    <a class="more-link" id="news-all" href="news/index.html"></a>
+  </section>
+</div>
+</main>
+
+<dialog class="panel win" id="win" aria-labelledby="win-title">
+  <div class="win-top">
+    <h2 class="sec" id="win-title"></h2>
+    <button type="button" class="win-close" id="win-close">×</button>
+  </div>
+  <div class="win-body" id="win-body"></div>
+  <a class="win-more" id="win-more" href="about.html"></a>
+</dialog>
+</body>
+</html>

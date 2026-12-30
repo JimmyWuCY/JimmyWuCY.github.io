@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-en="I set the limit to 6. It let 22 through. · Jimmy Wu" data-zh="限流設 6 次，為什麼放行了 22 次？ · Jimmy Wu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>I set the limit to 6. It let 22 through. · Jimmy Wu</title>
+<meta name="description" content="Attacking my own Cloudflare rate limiter, and replacing it with a Durable Object that counts exactly.">
+<meta name="theme-color" content="#241a29">
+<link rel="canonical" href="https://jimmywucy.github.io/posts/rate-limit.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jimmywucy.github.io/posts/rate-limit.html">
+<meta property="og:title" content="I set the limit to 6. It let 22 through.">
+<meta property="og:description" content="Attacking my own Cloudflare rate limiter, and replacing it with a Durable Object that counts exactly.">
+<meta property="og:image" content="https://jimmywucy.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Cubic_11-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="post.css">
+<link rel="stylesheet" href="../nav.css">
+<script src="../nav.js"></script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="../index.html">Jimmy Wu</a>
+  <nav class="pages" aria-label="Pages">
+    <a href="../about.html"><span lang="en">About</span><span lang="zh-Hant">關於我</span></a>
+    <a href="../work.html"><span lang="en">Work</span><span lang="zh-Hant">經歷</span></a>
+    <a href="../projects.html"><span lang="en">Projects</span><span lang="zh-Hant">作品</span></a>
+    <a href="../articles.html" aria-current="page"><span lang="en">Notes</span><span lang="zh-Hant">筆記</span></a>
+    <a href="../contact.html"><span lang="en">Contact</span><span lang="zh-Hant">聯絡</span></a>
+  </nav>
+  <button type="button" class="music" id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 10 9" width="20" height="18" aria-hidden="true"><path d="M3 0h7v8H7V6h2V2H4v7H1V7h2z"/></svg><i></i><i></i><i></i></button>
+  <span class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </span>
+</header>
+
+<div class="wrap">
+  <a class="back" href="../articles.html"><span lang="en">← All notes</span><span lang="zh-Hant">← 所有筆記</span></a>
+
+  <article lang="en">
+    <p class="meta">2026-12-22 · RATE LIMIT</p>
+    <h1>I set the limit to 6. It let 22 through.</h1>
+    <p class="lead">My résumé site has an AI clerk that answers questions about my work. Each question spends quota on my Gemini key, so I capped it at 6 per minute per visitor. Then I attacked it. When I sent 30 requests at once, 22 got through.</p>
+    <p class="note">Update, 2026-12-29: the clerk no longer answers questions. It now checks a job post against my résumé, with lower limits. This note describes the earlier version; the gate is the same.</p>
+
+    <h2>The setup</h2>
+    <p>The site is a static page, so it can’t hold an API key. A small Cloudflare Worker sits in between: it keeps the key, checks the question, and calls Gemini. For the cap I used the rate limiting built into Workers. It takes a few lines of config:</p>
+<pre tabindex="0"><code>[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 6
+  period = 60</code></pre>
+<pre tabindex="0"><code>const { success } = await env.LIMITER.limit({ key: ip });
+if (!success) return json({ error: "rate" }, 429, headers);</code></pre>
+    <p>It deployed without errors, and normal use looked fine.</p>
+
+    <h2>The attack</h2>
+    <p>I wrote a short script and ran it from one machine, so every request came from the same IP. The questions were deliberately too long. The Worker rejects those right after the limiter, so I could test the limit without spending Gemini quota.</p>
+    <p>First I sent 25 requests one after another. A limit of 6 should have stopped the seventh. The first refusal came at the fifteenth.</p>
+    <p>Straight after that I sent 30 at the same time. The quota for that minute was already used up, so all 30 should have failed. 22 passed.</p>
+
+    <figure class="bursts">
+      <div><h3>Before: <b>22 of 30</b> passed</h3><div class="dots" data-on="22" data-total="30" role="img" aria-label="22 of 30 requests passed"></div></div>
+      <div><h3>After: <b class="ok">6 of 30</b> passed</h3><div class="dots ok" data-on="6" data-total="30" role="img" aria-label="6 of 30 requests passed"></div></div>
+      <figcaption>30 simultaneous requests from one IP, with a limit of 6 per minute. Filled squares got through.</figcaption>
+    </figure>
+
+    <h2>It wasn’t a bug</h2>
+    <p>The behaviour is documented. <a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/" target="_blank" rel="noopener">Cloudflare’s docs</a> describe the limit as approximate. Each check reads a locally cached count, the counts are eventually consistent, and they are kept per Cloudflare location, not worldwide.</p>
+    <p>That is a sensible design for shedding load. A slightly wrong count costs little when you are protecting a server from thousands of requests. It’s the wrong tool when each request spends from a small, fixed budget.</p>
+    <p>My daily cap had a similar weakness. It read a number from KV, compared it, and wrote it back plus one. Two requests that read at the same moment both see the same number. I didn’t burst-test that one. The flaw was visible in the code, so I replaced both.</p>
+
+    <h2>One gate, one counter</h2>
+    <p>For strict limits, the same docs point to Durable Objects. A Durable Object is a single instance with its own memory and storage, and its JavaScript runs on one thread. If every request asks the same object for permission, there is only one count.</p>
+    <p>This is the core of it, slightly trimmed:</p>
+<pre tabindex="0"><code>export class Gate extends DurableObject {
+  async check(who, perMinute, perWhoDay, perDay) {
+    const now = Date.now();
+    const hits = (this.recent.get(who) || [])
+      .filter((t) =&gt; now - t &lt; 60000);
+    this.recent.set(who, hits);
+
+    if (hits.length &gt;= perMinute) return "rate";
+    if (this.day.total &gt;= perDay) return "daily";
+
+    hits.push(now);
+    this.day.total++;
+    await this.ctx.storage.put("day", this.day);
+    return "ok";
+  }
+}</code></pre>
+    <p>The important part is where <code>await</code> appears. Between reading the count and adding to it, there is none. Nothing else can run in that gap, so two requests can’t both claim the last slot. If I had put a <code>fetch</code> in the middle, other requests could have slipped in and the race would be back.</p>
+    <p>The Worker also treats a broken gate as a closed one. If the call throws, the visitor gets an error and Gemini is never called.</p>
+
+    <h2>Running it again</h2>
+    <p>This time I used real questions, and lowered the daily cap to 9 so I could reach it.</p>
+    <div class="table"><table>
+      <thead><tr><th>Test</th><th>Expected</th><th>Passed</th></tr></thead>
+      <tbody>
+        <tr><td>30 at once</td><td class="num">6</td><td class="num">6</td></tr>
+        <tr><td>30 more, a minute later, with 3 left in the daily cap</td><td class="num">3</td><td class="num">3</td></tr>
+        <tr><td>4 more, another minute later</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>What this doesn’t solve</h2>
+    <ul>
+      <li><strong>It won’t scale as it is.</strong> Cloudflare <a href="https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/" target="_blank" rel="noopener">advises against</a> sending all traffic through one global object, because it becomes a bottleneck. With 200 questions a day I accept that. On a busy product I would use one object per user and handle the global cap separately.</li>
+      <li><strong>The per-minute count lives in memory.</strong> If the object is evicted, that minute starts over. The daily count is in storage and survives.</li>
+      <li><strong>Many IPs can still use up the day.</strong> Visitors would get a polite “come back tomorrow”. The key is on the free tier, so it costs me nothing.</li>
+      <li><strong>Hashing an IP doesn’t make it anonymous.</strong> I store a hash, not the address, but there are few enough IPv4 addresses to try them all.</li>
+    </ul>
+    <p>I kept the built-in limiter in front with a looser setting. It still turns away floods cheaply, before they reach the gate.</p>
+
+    <h2>What I took from it</h2>
+    <p>The config said 6, the deploy succeeded, and nothing in normal use suggested a problem. It took a script of about a dozen lines to find out what the limit really was. If a number protects your budget, try to break it before someone else does.</p>
+  </article>
+
+  <article lang="zh-Hant">
+    <p class="meta">2026-12-22 · RATE LIMIT</p>
+    <h1>限流設 6 次，為什麼放行了 22 次？</h1>
+    <p class="lead">我的履歷網站有一個 AI 櫃檯，可以回答關於我工作經歷的問題。每一題都會消耗我的 Gemini 額度，所以我設了上限：每位訪客每分鐘 6 題。然後我開始攻擊它。同時送出 30 個請求，通過了 22 個。</p>
+    <p class="note">2026-12-29 更新：櫃檯已經從問答改成「需求比對」，次數上限也調低了。這篇寫的是改版前的狀況，閘門沿用同一套。</p>
+
+    <h2>原本的做法</h2>
+    <p>這個網站是靜態網頁，藏不住 API 金鑰，所以中間放了一支 Cloudflare Worker：保管金鑰、檢查問題、再去呼叫 Gemini。限流用的是 Workers 內建的功能，幾行設定就好：</p>
+<pre tabindex="0"><code>[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 6
+  period = 60</code></pre>
+<pre tabindex="0"><code>const { success } = await env.LIMITER.limit({ key: ip });
+if (!success) return json({ error: "rate" }, 429, headers);</code></pre>
+    <p>部署沒有報錯，正常使用也看不出問題。</p>
+
+    <h2>攻擊自己</h2>
+    <p>我寫了一支小程式，從同一台電腦送出請求，所以全部來自同一個 IP。題目故意寫得太長，Worker 會在限流之後馬上退回，這樣測限流就不會用掉 Gemini 額度。</p>
+    <p>第一輪連續送 25 個。上限是 6，照理說第 7 個就該被擋，實際上到第 15 個才第一次被拒絕。</p>
+    <p>緊接著第二輪，同時送出 30 個。那一分鐘的額度早就用完了，照理說應該全部失敗，結果通過了 22 個。</p>
+
+    <figure class="bursts">
+      <div><h3>修正前：30 個通過 <b>22 個</b></h3><div class="dots" data-on="22" data-total="30" role="img" aria-label="30 個請求通過 22 個"></div></div>
+      <div><h3>修正後：30 個通過 <b class="ok">6 個</b></h3><div class="dots ok" data-on="6" data-total="30" role="img" aria-label="30 個請求通過 6 個"></div></div>
+      <figcaption>同一個 IP 同時送出 30 個請求，上限是每分鐘 6 個。實心方塊是通過的請求。</figcaption>
+    </figure>
+
+    <h2>這不是 bug</h2>
+    <p>文件裡其實寫得很清楚。<a href="https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/" target="_blank" rel="noopener">Cloudflare 的說明</a>提到，這個限制是近似值：每次檢查讀的是本地快取的計數，計數要過一段時間才會同步，而且每個機房各算各的，不會合併成全球總數。</p>
+    <p>拿來擋流量，這樣設計很合理。要保護伺服器不被幾千個請求灌爆時，多放行幾個沒什麼關係。但如果每個請求都在花一筆固定又不多的預算，它就不適合了。</p>
+    <p>我的每日上限也有類似的弱點：從 KV 讀出數字、比較、加一再寫回去。兩個請求同時讀，就會看到同一個數字。這一項我沒有實際做瞬間大量的測試，因為從程式碼就看得出問題，所以兩個一起換掉。</p>
+
+    <h2>一道閘門，一個計數器</h2>
+    <p>需要嚴格限制時，同一份文件建議用 Durable Object。它是單一的實例，有自己的記憶體和儲存空間，JavaScript 跑在單一執行緒上。只要所有請求都向同一個物件要許可，計數就只會有一份。</p>
+    <p>核心程式如下，稍微精簡過：</p>
+<pre tabindex="0"><code>export class Gate extends DurableObject {
+  async check(who, perMinute, perWhoDay, perDay) {
+    const now = Date.now();
+    const hits = (this.recent.get(who) || [])
+      .filter((t) =&gt; now - t &lt; 60000);
+    this.recent.set(who, hits);
+
+    if (hits.length &gt;= perMinute) return "rate";
+    if (this.day.total &gt;= perDay) return "daily";
+
+    hits.push(now);
+    this.day.total++;
+    await this.ctx.storage.put("day", this.day);
+    return "ok";
+  }
+}</code></pre>
+    <p>關鍵在 <code>await</code> 的位置。從讀取計數到加一，中間沒有任何 <code>await</code>，其他請求插不進來，也就不會有兩個請求同時搶到最後一個名額。如果我在中間放一個 <code>fetch</code>，別的請求就有機會插隊，同樣的問題又會回來。</p>
+    <p>另外，閘門壞掉時一律當作關閉。呼叫失敗的話，訪客會看到錯誤訊息，Gemini 不會被呼叫。</p>
+
+    <h2>再攻擊一次</h2>
+    <p>這次用真的問題來測，並且把每日上限暫時調到 9，才測得到它。</p>
+    <div class="table"><table>
+      <thead><tr><th>測試</th><th>應通過</th><th>實際通過</th></tr></thead>
+      <tbody>
+        <tr><td>同時 30 個</td><td class="num">6</td><td class="num">6</td></tr>
+        <tr><td>隔一分鐘再同時 30 個，每日額度只剩 3</td><td class="num">3</td><td class="num">3</td></tr>
+        <tr><td>再隔一分鐘送 4 個</td><td class="num">0</td><td class="num">0</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>沒有解決的事</h2>
+    <ul>
+      <li><strong>照這個寫法，流量大就撐不住。</strong>Cloudflare <a href="https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/" target="_blank" rel="noopener">不建議</a>把所有流量都送進同一個全域物件，因為它會變成瓶頸。我一天只有 200 題，可以接受。如果是流量大的產品，我會改成每位使用者一個物件，全站總量另外處理。</li>
+      <li><strong>每分鐘的計數放在記憶體裡。</strong>物件被回收時，那一分鐘會重新算起。每日計數存在儲存空間，不受影響。</li>
+      <li><strong>用大量 IP 還是可以耗光當天額度。</strong>訪客會看到「明天再來」的訊息。金鑰用的是免費額度，所以不會多花錢。</li>
+      <li><strong>把 IP 做雜湊不等於匿名。</strong>我存的是雜湊值而不是位址，但 IPv4 的數量少到可以全部試一遍。</li>
+    </ul>
+    <p>內建的限流我沒有拿掉，只是把設定放寬，放在最前面。它仍然能用很低的成本，在請求碰到閘門之前先擋掉大量灌入的流量。</p>
+
+    <h2>學到的事</h2>
+    <p>設定檔寫著 6，部署成功，平常用起來也沒有異狀。我寫了一支十幾行的程式，才知道真正的上限是多少。如果有個數字在保護你的預算，先自己試著打破它，別等別人來試。</p>
+  </article>
+</div>
+<script src="post.js"></script>
+<script src="../music.js"></script>
+<script src="../eggs.js"></script>
+<script src="../guard.js"></script>
+</body>
+</html>

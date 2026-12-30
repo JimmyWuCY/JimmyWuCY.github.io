@@ -1,0 +1,78 @@
+/* 導覽列，所有頁面共用（包含文章和快報），排在各頁樣式的最後。
+   位置和大小只在這裡設定；頁面自己的按鈕不要放進導覽列，不然換頁時選單會左右跳。 */
+:root { --bar: 0px; }
+html { scrollbar-gutter: stable; }   /* 短的頁面沒有捲軸，也留同樣的寬度 */
+body { padding-top: 0 !important; }
+
+/* 只顯示目前語言 */
+html[lang="en"] [lang="zh-Hant"], html[lang="zh-Hant"] [lang="en"] { display: none; }
+
+.site-nav {
+  position: relative; z-index: 20; box-sizing: border-box;
+  width: 100%; max-width: 960px; height: 68px; margin: 0 auto 32px;
+  display: flex; align-items: center; gap: 24px;
+  border-bottom: 2px solid #35273b;
+  font: 400 12px/1.2 "Press Start 2P", "Cubic 11", monospace;
+  letter-spacing: 0;
+  view-transition-name: site-nav;
+}
+.site-nav :is(a, button) { box-sizing: border-box; height: 36px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; text-decoration: none; color: #c2b0a5; }
+.site-nav :is(a, button):focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
+.site-nav .brand { flex: none; width: 112px; justify-content: flex-start; font-size: 14px; color: #f2c14e; }
+.site-nav .pages { display: flex; gap: 4px; margin-left: auto; view-transition-name: site-pages; }
+.site-nav .pages a { padding: 0 10px; }
+/* 兩種語言的寬度都寫死（字數 × 一個字的寬度）：字體晚一點才載入時，選單才不會被撐開而移動。改選單文字時要改字數 */
+.site-nav .pages [lang="en"] { width: calc(var(--n) * 12px); text-align: center; }
+.site-nav .pages [lang="zh-Hant"] { width: calc(var(--z) * 17.875px); text-align: center; }
+.site-nav .pages a { --n: 8; --z: 2; }
+.site-nav .pages a:nth-child(1) { --n: 5; --z: 3; }
+.site-nav .pages a:nth-child(2) { --n: 4; }
+.site-nav .pages a:nth-child(4) { --n: 5; }
+.site-nav .pages a:nth-child(5) { --n: 7; }
+.site-nav .pages a:hover, .site-nav .lang button:hover { color: #f3e4c8; }
+.site-nav .pages a[aria-current] { color: #f2c14e; box-shadow: 0 -3px 0 #f2c14e inset; }
+.site-nav [lang="zh-Hant"], .site-nav [data-lang="zh"] { font-family: "Cubic 11", "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-size: 16.5px; }
+/* 音樂開關：音符加三條等化器，寬度固定 */
+.site-nav .music { flex: none; width: 52px; margin: 0; padding: 0; gap: 2px; font: inherit; background: none; border: 2px solid transparent; cursor: pointer; }
+.site-nav .music svg { fill: currentColor; margin-right: 4px; }
+.site-nav .music i { width: 3px; height: 6px; background: currentColor; align-self: flex-end; margin-bottom: 8px; }
+.site-nav .music i:nth-of-type(2) { height: 12px; }
+.site-nav .music i:nth-of-type(3) { height: 9px; }
+.site-nav .music:hover { color: #f3e4c8; }
+.site-nav .music[aria-pressed="true"] { color: #7cc9b7; border-color: #7cc9b7; }
+.site-nav .music.is-live i { animation: music-bar 0.8s steps(4) infinite alternate; }
+.site-nav .music.is-live i:nth-of-type(2) { animation-duration: 0.55s; animation-delay: -0.3s; }
+.site-nav .music.is-live i:nth-of-type(3) { animation-duration: 0.68s; animation-delay: -0.5s; }
+@keyframes music-bar { from { height: 3px; } to { height: 15px; } }
+@media (prefers-reduced-motion: reduce) { .site-nav .music.is-live i { animation: none; height: 10px; } }
+.site-nav .lang { display: flex; flex: none; gap: 4px; }
+.site-nav .lang button { min-width: 44px; padding: 0 6px; margin: 0; font: inherit; background: none; border: 2px solid transparent; cursor: pointer; }
+.site-nav .lang [data-lang="zh"] { width: 52px; font-family: "Cubic 11", "Noto Sans TC", "Microsoft JhengHei", sans-serif; font-size: 16.5px; }
+.site-nav .lang button[aria-pressed="true"] { color: #f2c14e; border-color: #f2c14e; }
+
+/* 平板和手機橫向：英文點陣字太寬，選單改用一般字體 */
+@media (min-width: 701px) and (max-width: 900px) {
+  .site-nav { gap: 12px; }
+  .site-nav .pages { gap: 0; }
+  .site-nav .pages [lang="en"] { width: calc(var(--n) * 8px + 4px); font: 400 15px/1.2 "IBM Plex Sans", sans-serif; }
+}
+/* 手機：選單移到底部，拇指按得到 */
+@media (max-width: 700px) {
+  :root { --bar: calc(54px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(32px + var(--bar)) !important; }
+  .site-nav { height: 56px; margin-bottom: 20px; justify-content: space-between; gap: 8px; }
+  .site-nav .music { margin-left: auto; }
+  .site-nav .pages { position: fixed; inset: auto 0 0; height: var(--bar); padding-bottom: env(safe-area-inset-bottom, 0px); margin: 0; gap: 0; background: #140d18; border-top: 2px solid #b39f95; }
+  .site-nav .pages a { flex: 1 1 0; min-width: 0; height: 100%; padding: 0; }
+  .site-nav .pages a[aria-current] { box-shadow: 0 3px 0 #f2c14e inset; }
+  .site-nav .pages a:focus-visible { outline-offset: -4px; }
+  .site-nav .pages [lang] { width: auto; }
+  .site-nav .pages [lang="en"] { width: auto; font: 400 14px/1.2 "IBM Plex Sans", sans-serif; }
+}
+
+/* 換頁時導覽列留在原地，只有下面的內容淡入 */
+@view-transition { navigation: auto; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.16s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

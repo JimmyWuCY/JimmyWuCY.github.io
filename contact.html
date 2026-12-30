@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-en="Contact · Jimmy Wu" data-zh="聯絡我 · Jimmy Wu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 內容安全政策：只准載入清單內的來源；要改用外部來源，或換問答後端網址時，這裡要一起改 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://resume-ask.jimmywu.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Contact · Jimmy Wu</title>
+<meta name="description" content="Write to Jimmy Wu, or see how well a job post or project brief matches their résumé.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#241a29">
+<link rel="canonical" href="https://jimmywucy.github.io/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jimmywucy.github.io/contact.html">
+<meta property="og:title" content="Contact · Jimmy Wu">
+<meta property="og:description" content="Write to Jimmy Wu, or see how well a job post or project brief matches their résumé.">
+<meta property="og:image" content="https://jimmywucy.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Cubic_11-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="nav.css">
+<script src="nav.js"></script>
+<script defer src="vendor/gsap/gsap.min.js"></script>
+<script defer src="music.js"></script>
+<script defer src="data.js"></script>
+<script defer src="site.js"></script>
+<script defer src="match.js"></script>
+<script defer src="eggs.js"></script>
+<script defer src="guard.js"></script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html">Jimmy Wu</a>
+  <nav class="pages" aria-label="Pages">
+    <a href="about.html"><span lang="en">About</span><span lang="zh-Hant">關於我</span></a>
+    <a href="work.html"><span lang="en">Work</span><span lang="zh-Hant">經歷</span></a>
+    <a href="projects.html"><span lang="en">Projects</span><span lang="zh-Hant">作品</span></a>
+    <a href="articles.html"><span lang="en">Notes</span><span lang="zh-Hant">筆記</span></a>
+    <a href="contact.html" aria-current="page"><span lang="en">Contact</span><span lang="zh-Hant">聯絡</span></a>
+  </nav>
+  <button type="button" class="music" id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 10 9" width="20" height="18" aria-hidden="true"><path d="M3 0h7v8H7V6h2V2H4v7H1V7h2z"/></svg><i></i><i></i><i></i></button>
+  <span class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </span>
+</header>
+
+<main class="wide page">
+  <h1><span lang="en">Contact</span><span lang="zh-Hant">聯絡我</span></h1>
+  <p class="lead"><span lang="en">Write to me, or let the clerk check your project first.</span><span lang="zh-Hant">直接寫信給我，或先讓櫃檯看看你的需求。</span></p>
+  <nav class="menu" aria-label="Contact"><ul id="menu"></ul></nav>
+
+  <dl class="facts" lang="en">
+    <div><dt>Opportunities</dt><dd>Open to jobs and collaboration</dd></div>
+    <div><dt>Working style</dt><dd>Remote preferred, office is fine</dd></div>
+    <div><dt>English</dt><dd>Intermediate, with international company experience</dd></div>
+    <div><dt>Education</dt><dd>University of Taipei, Mathematics</dd></div>
+  </dl>
+  <dl class="facts" lang="zh-Hant">
+    <div><dt>工作機會</dt><dd>開放，合作也歡迎</dd></div>
+    <div><dt>工作方式</dt><dd>偏好遠端，也可以進辦公室</dd></div>
+    <div><dt>英文</dt><dd>中等，有外商經驗</dd></div>
+    <div><dt>學歷</dt><dd>臺北市立大學 數學系</dd></div>
+  </dl>
+
+  <section class="panel stack desk-panel" id="match" hidden>
+    <h2 class="sec"><span data-sec="ask"></span><small>Guild desk</small></h2>
+    <div class="npc-row">
+      <div class="npc-face"><canvas data-npc width="24" height="24" aria-hidden="true"></canvas></div>
+      <div class="dialog" aria-live="polite">
+        <span class="meta" id="speaker"></span>
+        <p><span id="line"></span><span class="caret">▼</span></p>
+      </div>
+    </div>
+    <form class="match-form" id="match-form">
+      <div class="match-box">
+        <textarea id="match-text" rows="5" spellcheck="false"></textarea>
+        <span class="match-count" id="match-count"></span>
+      </div>
+      <p class="match-file" id="match-file" hidden><span id="match-name"></span><button type="button" id="match-drop-file"></button></p>
+      <div class="match-tools">
+        <input type="file" id="match-input" accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp" hidden>
+        <button type="button" id="match-pick"></button>
+        <span class="match-kinds" id="match-kinds"></span>
+        <button type="submit" class="main" id="match-go"></button>
+      </div>
+    </form>
+    <p class="match-note" id="match-note"></p>
+
+    <div class="match-result" id="match-result" hidden>
+      <div class="match-card" id="match-card">
+        <canvas id="match-canvas" width="1080" height="1440" role="img"></canvas>
+        <div class="match-tools"><button type="button" class="main" id="match-save"></button><a class="match-mail" id="match-mail"></a></div>
+      </div>
+      <div class="match-list">
+        <h3 class="sub" id="match-list-title"></h3>
+        <p class="match-note" id="match-few" hidden></p>
+        <ul id="match-rows"></ul>
+      </div>
+    </div>
+    <details class="match-how" id="match-how"></details>
+  </section>
+</main>
+</body>
+</html>

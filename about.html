@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-en="About me · Jimmy Wu" data-zh="關於我 · Jimmy Wu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 內容安全政策：只准載入清單內的來源；要改用外部來源，或換問答後端網址時，這裡要一起改 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>About me · Jimmy Wu</title>
+<meta name="description" content="Senior engineer specializing in front-end, raised on a Game Boy. Why this site is a pixel studio, and what I do after work.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#241a29">
+<link rel="canonical" href="https://jimmywucy.github.io/about.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jimmywucy.github.io/about.html">
+<meta property="og:title" content="About me · Jimmy Wu">
+<meta property="og:description" content="Senior engineer specializing in front-end, raised on a Game Boy. Why this site is a pixel studio, and what I do after work.">
+<meta property="og:image" content="https://jimmywucy.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/PressStart2P.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Cubic_11-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="nav.css">
+<script src="nav.js"></script>
+<script defer src="music.js"></script>
+<script defer src="data.js"></script>
+<script defer src="site.js"></script>
+<script defer src="about.js"></script>
+<script defer src="eggs.js"></script>
+<script defer src="guard.js"></script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html">Jimmy Wu</a>
+  <nav class="pages" aria-label="Pages">
+    <a href="about.html" aria-current="page"><span lang="en">About</span><span lang="zh-Hant">關於我</span></a>
+    <a href="work.html"><span lang="en">Work</span><span lang="zh-Hant">經歷</span></a>
+    <a href="projects.html"><span lang="en">Projects</span><span lang="zh-Hant">作品</span></a>
+    <a href="articles.html"><span lang="en">Notes</span><span lang="zh-Hant">筆記</span></a>
+    <a href="contact.html"><span lang="en">Contact</span><span lang="zh-Hant">聯絡</span></a>
+  </nav>
+  <button type="button" class="music" id="music" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 10 9" width="20" height="18" aria-hidden="true"><path d="M3 0h7v8H7V6h2V2H4v7H1V7h2z"/></svg><i></i><i></i><i></i></button>
+  <span class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </span>
+</header>
+
+<main class="wide page about-page">
+  <article lang="en">
+    <section class="about-sec">
+      <div>
+        <h1>About me</h1>
+        <p class="lead">Hi, I’m Jimmy, a senior front-end engineer. I keep the complexity. Users get the simple part.</p>
+        <p>I’m at Pou Chen Group now, building SaaS for the footwear industry and bringing AI into the product and the way people work with it. Before that I built online account opening for a securities firm and a real-time monitoring dashboard for a telecom company, and worked on training a large language model.</p>
+        <p>Angular and TypeScript are what I use most, and I’ve shipped products in React and Vue too. The thing I hold on to at work is keeping my skills current.</p>
+        <p><a class="go" href="work.html">See my work history →</a></p>
+      </div>
+      <canvas class="art-me" width="24" height="24" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="about-sec wide">
+      <h2>The hardest part</h2>
+      <p>The hardest part is trading off performance against features. A marketing site has to look polished and still do everything it needs to. Deciding what to keep and what to drop is harder than building it.</p>
+      <p>Outside the day job, I’ve led a small team and owned the front-end architecture, building all kinds of promotional sites with ease of use as the priority.</p>
+    </section>
+
+    <section class="about-sec">
+      <div>
+        <h2>Why a pixel studio?</h2>
+        <p>Games started for me with a Game Boy, playing Pokémon and Super Mario.</p>
+        <p>The screen was tiny and had four shades, yet you understood it at a glance, no manual needed. That’s what I aim for in an interface: the system behind it can be complicated, using it shouldn’t be.</p>
+        <p>So this site isn’t a document. It’s a room you can walk around in.</p>
+      </div>
+      <canvas class="art-toy" width="56" height="84" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="about-sec">
+      <div>
+        <h2>Music matters most in here</h2>
+        <p>Music helps me focus and get more done. That’s why the room has a record player with a saxophone next to it, and you can play both.</p>
+        <p>The three records are written in code, with no audio files behind them. Click the saxophone while one is playing and it improvises over the chords.</p>
+        <p><a class="go" href="index.html#studio">Put a record on →</a></p>
+      </div>
+      <canvas class="art-disc" width="46" height="46" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="about-sec wide">
+      <h2>Projects</h2>
+      <h3>Personal projects</h3>
+      <ul class="made-list">
+        <li><a href="https://symptom-diary.jimmywu.workers.dev/" target="_blank" rel="noopener"><img src="shots/health-diary.webp" width="800" height="540" alt=""><b>Health Diary</b><span>Made for my family, who needed a simple way to keep track of their health over time.</span></a></li>
+        <li><a href="https://ashen-depths-kohl.vercel.app/" target="_blank" rel="noopener"><img src="shots/ashen-depths.webp" width="960" height="640" alt=""><b>Ashen Depths</b><span>A deck-building dungeon crawl, inspired by Slay the Spire.</span></a></li>
+      </ul>
+      <h3>Work I’ve been part of</h3>
+      <ul class="case-list">
+        <li><b>Footwear SaaS platform</b><small>Pou Chen Group</small><span>A platform product with AI built into its workflows, paired with value-added cloud services.</span></li>
+        <li><b>Telecom monitoring dashboard</b><small>Cienet</small><span>Monitoring for a major U.S. telecom company, refreshed about every 15 seconds.</span></li>
+        <li><b>Work management platform</b><small>Cienet</small><span>About ten services in one platform, upgraded from AngularJS to Angular 15.</span></li>
+        <li><b>LLM scoring interface</b><small>Cienet</small><span>Used by engineers across the company to rate Google Gemini’s answers.</span></li>
+        <li><b>Online brokerage systems</b><small>SYSTEX</small><span>Account opening, recurring investment, account lookup and admin consoles for a major Taiwanese securities firm. Pages load 20% faster.</span></li>
+        <li><b>Training results visualiser</b><small>Primax</small><span>Collected and visualised machine learning results. Parameter tuning gave a 25%+ performance gain.</span></li>
+        <li><b>AI legal Q&amp;A platform</b><small>Led the team · React</small><span>A four-person team, including a lawyer who reviewed the text.</span></li>
+        <li><b>Web3 smart contract system</b><small>Led the team · Angular</small><span>Signing cryptocurrency contracts. I handled UI/UX and system architecture.</span></li>
+        <li><b>NFT campaign platform</b><small>Led the team · Vue</small><span>Helped grow the project’s X account from zero to more than 10,000 followers.</span></li>
+        <li><b>Promotional sites</b><small>Small team</small><span>Owned the front-end architecture, balancing visuals, features and performance around ease of use.</span></li>
+      </ul>
+      <p class="case-more"><a class="go" href="projects.html">See the projects in detail →</a></p>
+    </section>
+
+    <section class="about-sec wide">
+      <h2>After work</h2>
+      <ul class="off-list">
+        <li><canvas data-icon="coffee" width="12" height="12" aria-hidden="true"></canvas><b>Pour-over</b></li>
+        <li><canvas data-icon="gym" width="12" height="12" aria-hidden="true"></canvas><b>The gym</b></li>
+        <li><canvas data-icon="toy" width="12" height="12" aria-hidden="true"></canvas><b>Figures</b></li>
+        <li><canvas data-icon="cat" width="12" height="12" aria-hidden="true"></canvas><b>My cat</b></li>
+      </ul>
+    </section>
+  </article>
+
+  <article lang="zh-Hant">
+    <section class="about-sec">
+      <div>
+        <h1>關於我</h1>
+        <p class="lead">嗨，我是 Jimmy，資深前端工程師。複雜的留給我，簡單的留給使用者。</p>
+        <p>我現在在寶成國際集團做鞋類產業的 SaaS 平台，也把 AI 放進產品和工作流程裡。在這之前，我做過證券公司的線上開戶、電信公司的即時監控儀表板，也參與過大型語言模型的訓練。</p>
+        <p>我最常用的是 Angular 和 TypeScript，React 和 Vue 也都做過上線的產品。工作上最堅持的，是一直研究新東西，讓技術保持在最新的狀態。</p>
+        <p><a class="go" href="work.html">看我的工作經歷 →</a></p>
+      </div>
+      <canvas class="art-me" width="24" height="24" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="about-sec wide">
+      <h2>最難的事</h2>
+      <p>最難的是效能和功能的取捨。以行銷網站來說，畫面要精美，功能又要齊全，兩者之間該留什麼、捨棄什麼，比開發本身還難。</p>
+      <p>工作之餘，帶過小型團隊，負責前端架構，做過各類宣傳網站，都以使用者友善為導向。</p>
+    </section>
+
+    <section class="about-sec">
+      <div>
+        <h2>為什麼是像素工作室？</h2>
+        <p>我的遊戲啟蒙是 Game Boy，玩的是神奇寶貝和超級瑪利歐。</p>
+        <p>它的螢幕很小，顏色只有四階，畫面卻一看就懂，不用先讀說明書。我做介面也想做到這樣：背後的系統可以很複雜，用的人不必覺得複雜。</p>
+        <p>所以這個網站不是一份文件，而是一間可以逛的房間。</p>
+      </div>
+      <canvas class="art-toy" width="56" height="84" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="about-sec">
+      <div>
+        <h2>房間裡最重要的是音樂</h2>
+        <p>音樂會讓我更專注，做事也更有效率。所以房間裡有一台黑膠唱機，旁邊放著薩克斯風，兩樣都可以點來聽。</p>
+        <p>三張唱片都是用程式寫的，沒有用任何音檔。唱片在轉的時候點薩克斯風，它會跟著和弦即興一段。</p>
+        <p><a class="go" href="index.html#studio">去房間放一張 →</a></p>
+      </div>
+      <canvas class="art-disc" width="46" height="46" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="about-sec wide">
+      <h2>作品</h2>
+      <h3>個人作品</h3>
+      <ul class="made-list">
+        <li><a href="https://symptom-diary.jimmywu.workers.dev/" target="_blank" rel="noopener"><img src="shots/health-diary.webp" width="800" height="540" alt=""><b>健康紀錄</b><span>做給家人的。他們需要長期記錄身體狀況，所以我做了一個簡單好用的 App。</span></a></li>
+        <li><a href="https://ashen-depths-kohl.vercel.app/" target="_blank" rel="noopener"><img src="shots/ashen-depths.webp" width="960" height="640" alt=""><b>灰燼地城</b><span>牌組構築地城遊戲，受《殺戮尖塔》啟發。</span></a></li>
+      </ul>
+      <h3>經手過的案子</h3>
+      <ul class="case-list">
+        <li><b>鞋類產業 SaaS 平台</b><small>寶成國際集團</small><span>平台型產品，把 AI 整合進產品與作業流程，並搭配雲端加值服務。</span></li>
+        <li><b>電信即時監控儀表板</b><small>Cienet</small><span>為美國大型電信公司打造，大約每 15 秒更新一次資料。</span></li>
+        <li><b>工作管理平台</b><small>Cienet</small><span>整合大約 10 個服務，從 AngularJS 升級到 Angular 15。</span></li>
+        <li><b>大型語言模型評分介面</b><small>Cienet</small><span>給全公司工程師使用，替 Google Gemini 的回答打分數。</span></li>
+        <li><b>證券線上開戶與投資系統</b><small>精誠資訊</small><span>為台灣大型券商開發線上開戶、定期定額、歸戶查詢和後台，載入速度提升 20%。</span></li>
+        <li><b>模型訓練結果視覺化</b><small>致伸科技</small><span>統計並呈現機器學習的訓練結果，調整參數後整體效能提升超過 25%。</span></li>
+        <li><b>AI 法律知識問答平台</b><small>帶團隊 · React</small><span>4 人團隊，其中一位是負責校稿的律師。</span></li>
+        <li><b>Web3 智能合約系統</b><small>帶團隊 · Angular</small><span>用來簽署加密貨幣合約，我負責 UI/UX 和系統架構。</span></li>
+        <li><b>NFT 活動平台</b><small>帶團隊 · Vue</small><span>帶動 X 帳號的追蹤人數從 0 成長到超過 10,000 人。</span></li>
+        <li><b>各類宣傳網站</b><small>小型團隊</small><span>負責前端架構，兼顧畫面、功能和效能，以使用者友善為導向。</span></li>
+      </ul>
+      <p class="case-more"><a class="go" href="projects.html">看專案的完整敘述 →</a></p>
+    </section>
+
+    <section class="about-sec wide">
+      <h2>下班後</h2>
+      <ul class="off-list">
+        <li><canvas data-icon="coffee" width="12" height="12" aria-hidden="true"></canvas><b>手沖咖啡</b></li>
+        <li><canvas data-icon="gym" width="12" height="12" aria-hidden="true"></canvas><b>健身</b></li>
+        <li><canvas data-icon="toy" width="12" height="12" aria-hidden="true"></canvas><b>公仔</b></li>
+        <li><canvas data-icon="cat" width="12" height="12" aria-hidden="true"></canvas><b>貓咪</b></li>
+      </ul>
+    </section>
+  </article>
+</main>
+</body>
+</html>
