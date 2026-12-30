@@ -21,34 +21,36 @@ body:has(.handheld) .site-nav { margin-bottom: 0; }
 .gb-list button[aria-current="true"] { color: var(--shadow); background: var(--gold); }
 .gb-list button:focus-visible, .gb-view a:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
 .gb-view { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--ink-dim) transparent; }
-.gb-view h2 { margin: 0; font-weight: 600; font-size: 20px; line-height: 1.35; color: var(--t-title); }
-.gb-view small { font-size: 14px; color: var(--t-meta); }
+.gb-view h2 { margin: 0; font-weight: 600; font-size: 20px; line-height: 1.35; }
+.gb-view small { font-size: 14px; }
 .cover { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 12px 14px; }
-.cover .pic { flex: 0 1 auto; min-height: 0; aspect-ratio: 8 / 5; margin-bottom: 14px; background: var(--shadow); }
+.cover .pic { flex: 0 1 auto; min-height: 0; aspect-ratio: 8 / 5; margin-bottom: 14px; }
 .cover h2 { font-size: 24px; }
 .cover .pic > * { display: block; width: 100%; height: 100%; object-fit: contain; }
 .cover .head { display: flex; justify-content: space-between; gap: 12px; }
-.cover .count { flex: none; font-size: 14px; color: var(--t-note); }
+.cover .count { flex: none; font-size: 14px; }
 .cover .hook { margin: 2px 0 0; font-size: 18px; line-height: 1.45; }
 .cover .brief { display: none; }
 .is-tall .cover { justify-content: flex-start; padding-top: 14px; }
 .is-tall .cover > :not(.pic) { flex: none; }   /* 高度不夠時縮圖片，不切文字 */
-.is-tall .cover .brief { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: var(--t-note); }
+.is-tall .cover .brief { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 10px 0 0; font-size: 16px; line-height: 1.6; }
 .more { padding: 16px 14px 24px; font-size: 16px; line-height: 1.7; }
 .more p { margin: 10px 0 14px; }
 .more dl { margin: 0 0 8px; }
 .more dt { font-size: 14px; }
 .more dd { margin: 0; }
 .more dd + dt { margin-top: 10px; }
-/* 看更多：內文換成米色紙張，旁邊的顏色都退後，讀字時不搶眼 */
-.is-open .gb-view { color: #3a2a33; background: #efe4cd; scrollbar-color: #a08c70 transparent; }
-.is-open .gb-view h2 { color: #3a2431; }
-.is-open .gb-view a { color: #96350f; }
-.is-open .gb-view a:focus-visible { outline-color: #1f6f60; }
-.more small, .more dt { color: #7a5545; }
+/* 螢幕內容是米色紙張、深色字，封面和看更多都一樣 */
+.gb-view { color: #3a2a33; background: #efe4cd; scrollbar-color: #a08c70 transparent; }
+.gb-view h2 { color: #3a2431; }
+.gb-view a { color: #96350f; }
+.gb-view a:focus-visible { outline-color: #1f6f60; }
+.gb-view small, .cover .count, .more dt { color: #7a5545; }
+.is-tall .cover .brief { color: #5c4650; }
 .more dt { font-weight: 600; }
 .more dd { color: inherit; }
 .more dl:not(:empty) { padding: 14px 0 0; border-left: 0; border-top: 2px solid #cdbd9d; }
+/* 看更多時，旁邊的顏色再退後一點，讀字時不搶眼 */
 .is-open .gb-list button[aria-current="true"] { color: var(--gold); background: none; box-shadow: inset 0 -3px 0 var(--gold); }
 .is-open.is-wide .gb-list button[aria-current="true"] { box-shadow: inset 3px 0 0 var(--gold); }
 .is-open .gb-list button:not([aria-current="true"]) :is(canvas, img) { filter: saturate(0.45) brightness(0.7); }
