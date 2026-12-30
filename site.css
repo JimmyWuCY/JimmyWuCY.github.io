@@ -29,12 +29,6 @@ img { -webkit-touch-callout: none; }
   --fs-item: 27.5px;
   --fs-note: 16.5px;
   --fs-px: 12px;          /* 英文點陣字（Press Start 2P）最小用到 12px */
-  --sky-1: #1b1326;       /* 關卡天空，由上到下 */
-  --sky-2: #2a1e30;
-  --sky-3: #4a2f3a;
-  --sky-4: #7a4336;
-  --far: #33243a;         /* 遠景剪影 */
-  --ground: #2f2230;
   --font-display: "Press Start 2P", "Cubic 11", monospace;
   --font-body: "Cubic 11", "Noto Sans TC", "Microsoft JhengHei", monospace;
   --px: 4px;              /* 一個「像素」的大小 */
@@ -67,7 +61,7 @@ body {
 html[lang="en"] { --font-body: "IBM Plex Mono", "Cubic 11", "Noto Sans TC", monospace; }
 html[lang="en"] body { font-size: 17px; line-height: 1.6; }
 
-.screen, .level { width: 100%; margin-inline: auto; }
+.screen { width: 100%; margin-inline: auto; }
 .screen { max-width: 720px; display: flex; flex-direction: column; gap: 16px; }
 .screen.after { margin-top: 16px; max-width: 960px; }
 
@@ -151,7 +145,6 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .studio-hero { --u: calc(100cqw / 160); }
   .studio { margin-top: 32px; }
 }
-.level { max-width: 960px; }
 
 [hidden] { display: none !important; }   /* 面板的 display 設定不可以蓋掉 hidden */
 
@@ -181,7 +174,7 @@ html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 html[lang="en"] .sec { font-family: var(--font-display); }
 .sec small { font-family: var(--font-display); font-size: var(--fs-px); letter-spacing: 0.08em; text-transform: uppercase; color: var(--t-note); }
 /* 項目標題 */
-.sub, .card h2, .log h3, dialog.item h2, .portals .name, .library .name, .equip li.main .gear { margin: 0; font-family: inherit; font-weight: normal; font-size: var(--fs-item); line-height: 1.3; color: var(--t-title); overflow-wrap: anywhere; }
+.sub, .log h3, .portals .name, .library .name, .equip li.main .gear { margin: 0; font-family: inherit; font-weight: normal; font-size: var(--fs-item); line-height: 1.3; color: var(--t-title); overflow-wrap: anywhere; }
 /* 資料：日期、分類、欄位名 */
 .meta, .log .when, .equip .slot, .inv small, .portals small, .library small, .menu a small { font-family: inherit; font-size: var(--fs-note); line-height: 1.4; letter-spacing: 0.02em; color: var(--t-meta); }
 /* 補充說明 */
@@ -209,218 +202,7 @@ h1 {
 }
 h1 span { display: inline-block; }
 
-/* ===== 關卡 ===== */
-.level-pin {
-  height: calc(100vh - var(--bar));
-  height: calc(100svh - var(--bar));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  padding-block: 14px 18px;
-}
-.hud { display: flex; align-items: center; gap: 14px; }
-.hud .bar { flex: 1; height: 10px; background: var(--panel-deep); border: 2px solid var(--ink-dim); }
-.hud .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
-.hud b { color: var(--gold); font-weight: normal; }
-.hud .items { white-space: nowrap; }
-.hud .items i { font-style: normal; color: var(--gold); }
-
-.game {
-  position: relative;
-  flex: 1;
-  min-height: 140px;
-  max-height: 440px;      /* 高螢幕時不讓天空和地面被拉得太空 */
-  overflow: hidden;
-  border: var(--px) solid var(--ink);
-  box-shadow: 0 0 0 var(--px) var(--shadow);
-  background: linear-gradient(var(--sky-1) 0 30%, var(--sky-2) 30% 55%, var(--sky-3) 55% 70%, var(--sky-4) 70% 100%);
-  --gh: 22%;              /* 地面高度 */
-  --hero: 96px;
-  --bw: 150px;            /* 建築寬度 */
-  --pp: 6px;              /* 場景道具的一格大小 */
-}
-.game > * { position: absolute; }
-.stars {
-  inset: 0 0 45% 0;
-  background:
-    radial-gradient(var(--ink) 1px, transparent 1.5px) 0 0 / 96px 64px,
-    radial-gradient(var(--ink-dim) 1px, transparent 1.5px) 40px 30px / 128px 80px;
-  opacity: 0.7;
-}
-.moon { top: 12%; right: 10%; width: 28px; height: 28px; background: var(--gold); box-shadow: -8px 0 0 #0e0914 inset; opacity: 0; }
-/* 天空四層：清晨 → 白天 → 黃昏 → 夜晚，隨捲動進度一層層淡入 */
-.sky { inset: 0; }
-.sky.s0 { background: linear-gradient(#3a2a4a 0 30%, #7a4a5a 30% 55%, #c9735a 55% 70%, #f2a65e 70% 100%); }
-.sky.s1 { background: linear-gradient(#3f6f7f 0 30%, #5c9aa0 30% 55%, #8fc7b5 55% 70%, #cfe3c0 70% 100%); opacity: 0; }
-.sky.s2 { background: linear-gradient(var(--sky-1) 0 30%, var(--sky-2) 30% 55%, var(--sky-3) 55% 70%, var(--sky-4) 70% 100%); opacity: 0; }
-.sky.s3 { background: linear-gradient(#0e0914 0 30%, #140d18 30% 55%, #1b1326 55% 70%, #2a1e30 70% 100%); opacity: 0; }
-.sun { left: 12%; top: 60%; width: 28px; height: 28px; margin: -14px 0 0 -14px; background: var(--gold); box-shadow: 0 0 0 4px rgba(242, 193, 78, 0.35); }
-/* 各關場景道具（畫在大樓左側地面上） */
-.prop { position: absolute; right: calc(100% + 6px); bottom: 0; image-rendering: pixelated; }
-/* 路上的金幣：每枚是一個數字成果 */
-.coin {
-  position: absolute;
-  bottom: calc(var(--gh) + var(--hero) * 0.5);
-  width: 16px; height: 16px;
-  margin-left: -8px;
-  background: var(--gold);
-  border: 3px solid var(--shadow);
-  box-shadow: inset -3px -3px 0 var(--rust);
-  animation: bob 0.6s steps(2) infinite;
-}
-.coin.got { visibility: hidden; }
-.toast { left: 10px; right: 10px; top: 10px; display: flex; justify-content: center; pointer-events: none; }
-.toast[hidden] { display: none; }
-.toast span { background: var(--panel-deep); border: 2px solid var(--gold); color: var(--gold); padding: 2px 10px; text-align: center; }
-/* 下一關：還沒解鎖的剪影 */
-.spot.mystery .bld { --c: var(--far); --win: var(--far); border-style: dashed; }
-.spot.mystery .sign { border-style: dashed; }
-.far {
-  left: 0; right: 0; bottom: var(--gh); height: 46%;
-  background:
-    linear-gradient(90deg, var(--far) 0 25%, transparent 25%) 0 100% / 240px 70% repeat-x,
-    linear-gradient(90deg, transparent 0 30%, var(--far) 30% 48%, transparent 48%) 0 100% / 240px 100% repeat-x,
-    linear-gradient(90deg, transparent 0 55%, var(--far) 55% 90%, transparent 90%) 0 100% / 240px 48% repeat-x;
-}
-.ground {
-  left: 0; right: 0; bottom: 0; height: var(--gh);
-  background:
-    linear-gradient(var(--teal) 0 6px, transparent 6px),
-    repeating-linear-gradient(90deg, var(--ground) 0 24px, var(--panel-deep) 24px 48px);
-  border-top: var(--px) solid var(--shadow);
-}
-.world { left: 0; top: 0; bottom: 0; width: 0; will-change: transform; }
-.spot {
-  position: absolute;
-  bottom: var(--gh);
-  height: calc(100% - var(--gh));
-  width: var(--bw);
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-}
-.sign {
-  font-family: var(--font-display);
-  font-size: var(--fs-px);
-  line-height: 1.5;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--t-note);
-  background: var(--panel-deep);
-  border: 2px solid var(--ink-dim);
-  padding: 4px 6px;
-  margin-bottom: 8px;
-}
-.bld {
-  width: 100%;
-  --c: var(--panel);
-  --win: var(--shadow);
-  background:
-    repeating-linear-gradient(90deg, var(--c) 0 12px, transparent 12px 26px),
-    repeating-linear-gradient(0deg, var(--c) 0 12px, transparent 12px 28px),
-    var(--win);
-  border: var(--px) solid var(--shadow);
-  border-bottom: 0;
-  position: relative;
-}
-/* 戰利品：走到該關時從大樓正面彈出來 */
-.gem {
-  position: absolute;
-  left: 50%; top: 14px;
-  width: 14px; height: 14px;
-  margin-left: -7px;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px var(--shadow), 0 0 0 5px var(--ink);
-  transform: rotate(45deg) scale(0);
-}
-/* 終點的任務櫃檯 NPC */
-.npc {
-  position: absolute;
-  bottom: calc(var(--gh) - 6px);
-  width: var(--hero);
-  height: var(--hero);
-  margin-left: calc(var(--hero) / -2);
-  image-rendering: pixelated;
-}
-.spot.on .sign { color: var(--shadow); background: var(--gold); border-color: var(--shadow); }
-.spot.on .bld { --win: var(--gold); }
-.spot.goal .bld { --c: #4a2f3a; }
-.flag { width: 4px; height: 34px; background: var(--ink); position: relative; margin-bottom: 6px; }
-.flag::after { content: ""; position: absolute; left: 4px; top: 0; width: 22px; height: 14px; background: var(--rust); }
-.hero {
-  left: 25%;
-  bottom: calc(var(--gh) - 6px);
-  width: var(--hero);
-  height: var(--hero);
-  margin-left: calc(var(--hero) / -2);
-  image-rendering: pixelated;
-  /* 淺色描邊：黑髮走到深色大樓前面才看得清楚 */
-  filter: drop-shadow(2px 0 0 #b39f95) drop-shadow(-2px 0 0 #b39f95) drop-shadow(0 -2px 0 #b39f95);
-}
-.clear {
-  /* 放在地面帶正中，不會蓋到招牌或月亮 */
-  left: 0; right: 0; bottom: 0; height: var(--gh);
-  display: grid; place-items: center;
-  text-align: center;
-  text-transform: uppercase;
-  font-family: var(--font-display);
-  font-size: clamp(12px, 3vw, 20px);
-  color: var(--gold);
-  text-shadow: 3px 3px 0 var(--shadow);
-  animation: blink 0.9s steps(1) infinite;
-}
-
-.card { display: flex; flex-direction: column; gap: 6px; min-height: 12.4em; padding-block: 16px; }
-.card-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-#card-lv { color: var(--t-note); }
-.clear[hidden] { display: none; }
-.card h2 span, .log h3 span { font-size: 0.8em; font-weight: 400; color: var(--t-note); }
-.card p { margin: 0; }
-.loot-btn {
-  font: inherit;
-  color: var(--ink);
-  text-align: left;
-  background: var(--panel-deep);
-  border: 2px solid var(--gold);
-  padding: 2px 10px;
-  margin-top: 4px;
-  align-self: flex-start;
-  max-width: 100%;
-  cursor: pointer;
-}
-.loot-btn::before { content: "◆ "; color: var(--gold); }
-.loot-btn::after { content: " ▶"; color: var(--rust); }
-.loot-btn:hover, .loot-btn:focus-visible { background: var(--gold); color: var(--shadow); outline: none; }
-.loot-btn:hover::before, .loot-btn:focus-visible::before { color: var(--shadow); }
-.loot-btn[hidden] { display: none; }
-
-/* 道具卡（點戰利品打開） */
-dialog.item {
-  color: var(--ink);
-  width: min(520px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
-  overflow: auto;
-  margin: auto;
-}
-dialog.item[open] { display: flex; flex-direction: column; gap: 10px; }
-dialog.item::backdrop { background: rgba(20, 13, 24, 0.82); }
-dialog.item p { margin: 0; }
-dialog.item ul { margin: 0; padding: 0; list-style: none; }
-dialog.item ul li { position: relative; padding-left: 0.9em; }
-dialog.item ul li::before { content: "›"; position: absolute; left: 0; color: var(--rust); }
-dialog.item .close {
-  font: inherit;
-  color: var(--ink);
-  background: var(--panel-deep);
-  border: 2px solid var(--ink-dim);
-  padding: 2px 14px;
-  align-self: flex-end;
-  cursor: pointer;
-}
-dialog.item .close:hover, dialog.item .close:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+.log h3 span { font-size: 0.8em; font-weight: 400; color: var(--t-note); }
 
 /* ===== 其餘面板 ===== */
 .bio p { margin: 0; max-width: 62ch; }
@@ -584,8 +366,6 @@ dialog.item .close:hover, dialog.item .close:focus-visible { border-color: var(-
 @media (max-width: 600px) {
   body { font-size: 16.5px; padding-block: 16px calc(32px + var(--bar)); }
   html[lang="en"] body { font-size: 16px; }
-  .game { --pp: 4px; }
-  .sun { width: 20px; height: 20px; }
   .panel { padding: 14px; }
   .status { grid-template-columns: 1fr; justify-items: start; gap: 16px; }
   .portrait canvas { width: 96px; height: 96px; }
@@ -595,18 +375,6 @@ dialog.item .close:hover, dialog.item .close:focus-visible { border-color: var(-
   .inv { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .npc-row { gap: 12px; }
   .npc-face canvas { width: 48px; height: 48px; }
-  .game { --hero: 72px; --bw: 104px; }
-  .moon { width: 20px; height: 20px; }
-}
-/* 矮螢幕（手機橫向）：關卡畫面與說明卡左右並排 */
-@media (max-height: 520px) and (min-width: 560px) {
-  .level-pin { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto 1fr; gap: 10px 14px; padding-block: 10px; }
-  .hud { grid-column: 1 / -1; }
-  .game { --hero: 72px; --bw: 104px; min-height: 0; }
-  .card { --fs-item: 20px; --fs-note: 14px; min-height: 0; font-size: 16px; overflow: hidden auto; gap: 3px; padding-block: 10px; }
-  html[lang="en"] .card { --fs-item: 18px; font-size: 14px; line-height: 1.45; }
-  .game { --pp: 4px; }
-  .toast { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
@@ -648,7 +416,7 @@ html[lang="en"] #studio-title { font-size: 14px; }
 html[lang="en"] :is(.studio-line, .tool-btn, .turn-hint, .spot-btn span) { font-family: var(--font-body); }
 html[lang="en"] .studio-line { font-size: 18px; }
 html[lang="en"] :is(.tool-btn, .turn-hint) { font-size: 14px; }
-:is(.sub, .log h3, dialog.item h2, .portals .name, .library .name, .equip li .gear, .equip li.main .gear, .inv button > span, .menu a .to) { font-weight: 600; }
+:is(.sub, .log h3, .portals .name, .library .name, .equip li .gear, .equip li.main .gear, .inv button > span, .menu a .to) { font-weight: 600; }
 
 /* 首頁下方通往櫃檯的一列 */
 .desk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 18px; align-items: center; margin-top: 32px; padding-top: 24px; border-top: 2px solid var(--panel); }
@@ -662,8 +430,8 @@ html[lang="en"] :is(.tool-btn, .turn-hint) { font-size: 14px; }
 html[lang="en"] .page h1 { font-size: 22px; line-height: 1.6; }
 .page h2 { margin: 0; font-weight: 600; font-size: 24px; line-height: 1.4; color: var(--t-title); }
 .page h2.sec { font-weight: normal; font-size: 27.5px; }
-.block > h2, .play-head h2 { font-family: var(--font-pixel); font-weight: normal; font-size: 27.5px; margin-bottom: 16px; }
-html[lang="en"] :is(.page h2.sec, .block > h2, .play-head h2) { font-size: 16px; line-height: 1.6; }
+.block > h2 { font-family: var(--font-pixel); font-weight: normal; font-size: 27.5px; margin-bottom: 16px; }
+html[lang="en"] :is(.page h2.sec, .block > h2) { font-size: 16px; line-height: 1.6; }
 .page > .lead { margin: 0 0 32px; font-size: 20px; color: var(--t-note); }
 .block { margin-top: 48px; padding-top: 40px; border-top: 2px solid var(--panel); }
 .go { display: inline-block; padding-block: 6px; font-weight: 600; color: var(--gold); text-underline-offset: 4px; }
@@ -685,9 +453,6 @@ html[lang="en"] :is(.page h2.sec, .block > h2, .play-head h2) { font-size: 16px;
 .led b { font-weight: 600; font-size: 20px; line-height: 1.4; color: var(--gold); }
 .led span { color: var(--t-note); }
 .block > p { margin: 0 0 20px; }
-.play-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-top: 48px; padding-top: 40px; border-top: 2px solid var(--panel); }
-.play-head h2 { margin-bottom: 4px; }
-.play-head p { margin: 0; color: var(--t-note); }
 
 /* 聯絡 */
 .desk-panel { margin-top: 40px; }
@@ -766,9 +531,9 @@ html[lang="en"] :is(.page h2.sec, .block > h2, .play-head h2) { font-size: 16px;
   .page h1 { font-size: 27.5px; }
   html[lang="en"] .page h1 { font-size: 18px; }
   .page > .lead { font-size: 18px; margin-bottom: 24px; }
-  .page h2.sec, .block > h2, .play-head h2 { font-size: 22px; }
-  html[lang="en"] :is(.page h2.sec, .block > h2, .play-head h2) { font-size: 14px; }
-  .block, .play-head { margin-top: 36px; padding-top: 32px; }
+  .page h2.sec, .block > h2 { font-size: 22px; }
+  html[lang="en"] :is(.page h2.sec, .block > h2) { font-size: 14px; }
+  .block { margin-top: 36px; padding-top: 32px; }
   .jobs > li { grid-template-columns: minmax(0, 1fr); }
   .led { grid-template-columns: minmax(0, 1fr); }
   .desk { grid-template-columns: auto minmax(0, 1fr); }

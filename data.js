@@ -70,8 +70,6 @@ let NEWS = [];
    loot 是走到該關掉落的戰利品（道具卡內容）；side 是不屬於單一關卡的支線成果 */
 const SITE = {
   zh: {
-    stageIntro: { top: "Career mode", title: "往下捲動，走過我的職涯", sum: "每一段經歷是一個關卡，一路走到現在的工作。" },
-    current: "目前關卡",
     bio: [
       "你好，我是 Jimmy，寶成國際集團的資深前端工程師。目前開發平台產品，包含鞋類產業 SaaS、AI 導入整合與雲端加值服務。",
       "在這之前，我的經歷橫跨金融科技、電信、Web3 與 AI：為台灣大型銀行與券商開發企業級系統，也為美國大型電信公司打造即時監控儀表板。我專注於設計乾淨、易維護、擴展性高的前端架構，以支撐複雜的商業運作。",
@@ -99,13 +97,13 @@ const SITE = {
         "為台灣大型券商開發線上開戶、定期定額、歸戶查詢系統與後台",
         "導入延遲載入，網站載入速度提升 20%",
         "以預估時程的 50%–70% 完成功能並優化程式碼",
-      ], coins: ["網站載入速度 +20%", "只用預估時程的 50–70% 交付"] },
+      ] },
       { when: "2019.06 – 2020.07", org: "致伸科技", role: "助理工程師",
         loot: { name: "模型訓練結果視覺化", tag: "ML", lines: ["統計並視覺化各項訓練結果", "調整訓練參數，整體效能提升超過 25%"] },
         sum: "訓練機器學習模型，並將訓練結果視覺化。", did: [
         "訓練模型，統計並視覺化各項訓練結果",
         "調整訓練參數，整體效能提升超過 25%",
-      ], coins: ["模型整體效能 +25%"] },
+      ] },
     ],
     equip: ["大型企業系統的主力組合", "都用來做過上線的產品", "非同步流程與介面樣式", "雲端與腳本工具"],
     side: [
@@ -193,8 +191,6 @@ const SITE = {
     },
     poke: ["嘿，別戳我。", "我在寫程式啦。", "再戳就要收費了。"],
     outfit: "隱藏造型解鎖！",
-    back: "歡迎回來，上次走到 LV{n}。",
-    backAll: "歡迎回來，上次你已經全部通關。",
     birthday: "LEVEL UP！今天是 Jimmy 的生日，蛋糕分你一塊。",
     links: [
       { label: "寄信",     tag: "MAIL",   href: "mailto:" + EMAIL, say: "委託信請寄到 " + EMAIL + "，合作或打招呼都可以。" },
@@ -203,8 +199,6 @@ const SITE = {
     ],
   },
   en: {
-    stageIntro: { top: "Career mode", title: "Scroll to walk through my career", sum: "Each job is a stage, all the way to what I do now." },
-    current: "Current stage",
     bio: [
       "I’m a senior front-end engineer at Pou Chen Group. There I build platform products: SaaS for the footwear industry, AI integration, and value-added cloud services.",
       "Before that I worked across fintech, telecom, Web3 and AI, delivering enterprise systems for Taiwan’s largest banks and securities firms and a monitoring dashboard for a major U.S. telecom company. I specialize in clean, maintainable, scalable front-end architecture that powers complex business operations.",
@@ -232,13 +226,13 @@ const SITE = {
         "Built online account opening, recurring investment and account lookup systems, plus admin consoles, for a major Taiwanese securities firm",
         "Introduced lazy loading and cut page load time by 20%",
         "Delivered features in 50–70% of the estimated time while improving the code",
-      ], coins: ["20% faster page load", "Shipped in 50–70% of the estimate"] },
+      ] },
       { when: "2019.06 – 2020.07", org: "Primax", role: "Assistant Engineer",
         loot: { name: "Training results visualiser", tag: "ML", lines: ["Collected and visualised model training results", "Parameter tuning gave a 25%+ overall performance gain"] },
         sum: "Trained machine learning models and visualised the results.", did: [
         "Trained models and visualised training results",
         "Tuned training parameters for a 25%+ overall performance gain",
-      ], coins: ["+25% model performance"] },
+      ] },
     ],
     equip: ["The daily driver for large enterprise systems", "Shipped real products with both", "Async flows and UI styling", "Cloud and scripting"],
     side: [
@@ -326,8 +320,6 @@ const SITE = {
     },
     poke: ["Hey, stop poking me.", "I’m busy shipping.", "Poke again and I’ll bill you."],
     outfit: "Secret outfit unlocked!",
-    back: "Welcome back. Last time you reached LV{n}.",
-    backAll: "Welcome back. Last time you cleared every stage.",
     birthday: "LEVEL UP! It’s Jimmy’s birthday. Have some cake.",
     links: [
       { label: "Send a letter", tag: "MAIL", href: "mailto:" + EMAIL, say: "Letters go to " + EMAIL + ". Work or just a hello, both welcome." },

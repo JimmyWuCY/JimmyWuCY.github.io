@@ -27,13 +27,9 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="nav.css">
 <script src="nav.js"></script>
-<script defer src="vendor/gsap/gsap.min.js"></script>
-<script defer src="vendor/gsap/ScrollTrigger.min.js"></script>
-<script defer src="vendor/gsap/ScrambleTextPlugin.min.js"></script>
 <script defer src="music.js"></script>
 <script defer src="data.js"></script>
 <script defer src="site.js"></script>
-<script defer src="level.js"></script>
 <script defer src="eggs.js"></script>
 <script defer src="guard.js"></script>
 </head>
@@ -71,55 +67,7 @@
     <ul class="equip" id="equip"></ul>
   </section>
 </div>
-
-<section id="play" hidden>
-  <div class="wide page play-head">
-    <div>
-      <h2><span lang="en">Or play it</span><span lang="zh-Hant">也可以用玩的</span></h2>
-      <p id="play-back"></p>
-    </div>
-    <button type="button" class="tool-btn" id="sfx" aria-pressed="false"></button>
-  </div>
-  <div class="level" id="level">
-    <div class="level-pin" id="pin">
-      <div class="hud label">
-        <span>Stage <b id="hud-stage">0</b>/<span id="hud-total">4</span></span>
-        <span class="bar"><i id="hud-bar"></i></span>
-        <span class="items"><i>◆</i> <b id="hud-items">0</b>/<span id="hud-items-total">4</span></span>
-        <b id="hud-year">----</b>
-      </div>
-      <div class="game" id="game" aria-hidden="true">
-        <div class="sky s0"></div>
-        <div class="sky s1"></div>
-        <div class="sky s2"></div>
-        <div class="sky s3"></div>
-        <div class="stars" id="stars"></div>
-        <div class="sun" id="sun"></div>
-        <div class="moon" id="moon"></div>
-        <div class="far" id="far"></div>
-        <div class="world" id="world"></div>
-        <div class="ground" id="ground"></div>
-        <canvas class="hero" id="hero" width="24" height="24"></canvas>
-        <div class="toast" id="toast" hidden><span id="toast-text"></span></div>
-        <div class="clear" id="clear" hidden>★ Stage clear ★</div>
-      </div>
-      <div class="panel card" id="card" aria-live="polite">
-        <div class="card-top"><span class="meta" id="card-when"></span><span class="meta" id="card-lv"></span></div>
-        <h2 id="card-org"></h2>
-        <p id="card-sum"></p>
-        <button type="button" class="loot-btn" id="card-loot" hidden></button>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
-<dialog class="panel item" id="item" aria-labelledby="item-name">
-  <span class="meta" id="item-tag"></span>
-  <h2 id="item-name"></h2>
-  <p id="item-from"></p>
-  <ul id="item-lines"></ul>
-  <button type="button" class="close" id="item-close"></button>
-</dialog>
 </body>
 </html>

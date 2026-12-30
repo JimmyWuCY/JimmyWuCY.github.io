@@ -302,8 +302,6 @@ const SOUND = {
   step:  () => beep(140, 0.04, 0, 0.02),
   pick:  () => beep(440, 0.05),
   item:  () => [523, 659, 784].forEach((f, i) => beep(f, 0.09, i * 0.08)),
-  coin:  () => { beep(988, 0.06); beep(1319, 0.14, 0.06); },
-  clear: () => [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.14, i * 0.12)),
 };
 /* 按鍵聲：塑膠碰到底的短雜音，加一點低音的悶響；放開時再輕輕彈一下。[雜音音高, 低音音高, 音量] */
 const KEY_FEEL = { pad: [3200, 210, 0.5], a: [1900, 150, 0.7], b: [1600, 130, 0.7], start: [1100, 100, 0.45] };
@@ -365,18 +363,6 @@ const listItem = (...nodes) => { const li = el("li"); li.append(...nodes); retur
 const extLink = (href, cls) => { const a = el("a", null, cls); a.href = href; if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
 const picture = (p) => { const img = el("img"); [img.src, img.width, img.height] = p.img; img.alt = ""; return img; };
 
-/* 道具卡（經歷頁的闖關用） */
-function openItem(item) {
-  $("item-tag").textContent = item.tag;
-  $("item-name").textContent = item.name;
-  $("item-from").textContent = "◆ " + item.from;
-  $("item-lines").replaceChildren(...item.lines.map((t) => el("li", t)));
-  const dlg = $("item");
-  if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
-}
-$("item-close")?.addEventListener("click", () => $("item").close ? $("item").close() : $("item").removeAttribute("open"));
-$("item")?.addEventListener("click", (e) => { if (e.target === $("item") && $("item").close) $("item").close(); });
-
 const bookCard = (href, small, x) => {
   const a = el("a");
   a.href = href;
@@ -430,10 +416,6 @@ function render(lang) {
     ...T.side.map((x) => ({ ...x, from: T.ui.side })),
   ];
   for (const n of document.querySelectorAll("[data-sec]")) n.textContent = T.sec[n.dataset.sec];
-  if ($("item")) {
-    $("item-close").textContent = T.ui.close;
-    if ($("item").open) $("item").close();
-  }
   showSound();
 
   /* 首頁房間視窗裡的面板 */
